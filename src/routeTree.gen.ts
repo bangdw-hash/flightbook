@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DataRouteImport } from './routes/data'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FlashcardRouteImport } from './routes/flashcard'
 import { Route as GlossaryIndexRouteImport } from './routes/glossary.index'
 import { Route as GlossaryIdRouteImport } from './routes/glossary.$id'
 import { Route as PatternsIndexRouteImport } from './routes/patterns.index'
@@ -36,6 +38,16 @@ const NotesRoute = NotesRouteImport.update({
 const QuizRoute = QuizRouteImport.update({
   id: '/quiz',
   path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlashcardRoute = FlashcardRouteImport.update({
+  id: '/flashcard',
+  path: '/flashcard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlossaryIndexRoute = GlossaryIndexRouteImport.update({
@@ -64,6 +76,8 @@ export interface FileRoutesByFullPath {
   '/data': typeof DataRoute
   '/notes': typeof NotesRoute
   '/quiz': typeof QuizRoute
+  '/dashboard': typeof DashboardRoute
+  '/flashcard': typeof FlashcardRoute
   '/glossary/$id': typeof GlossaryIdRoute
   '/patterns/$id': typeof PatternsIdRoute
   '/glossary/': typeof GlossaryIndexRoute
@@ -74,6 +88,8 @@ export interface FileRoutesByTo {
   '/data': typeof DataRoute
   '/notes': typeof NotesRoute
   '/quiz': typeof QuizRoute
+  '/dashboard': typeof DashboardRoute
+  '/flashcard': typeof FlashcardRoute
   '/glossary/$id': typeof GlossaryIdRoute
   '/patterns/$id': typeof PatternsIdRoute
   '/glossary': typeof GlossaryIndexRoute
@@ -85,6 +101,8 @@ export interface FileRoutesById {
   '/data': typeof DataRoute
   '/notes': typeof NotesRoute
   '/quiz': typeof QuizRoute
+  '/dashboard': typeof DashboardRoute
+  '/flashcard': typeof FlashcardRoute
   '/glossary/$id': typeof GlossaryIdRoute
   '/patterns/$id': typeof PatternsIdRoute
   '/glossary/': typeof GlossaryIndexRoute
@@ -97,6 +115,8 @@ export interface FileRouteTypes {
     | '/data'
     | '/notes'
     | '/quiz'
+    | '/dashboard'
+    | '/flashcard'
     | '/glossary/$id'
     | '/patterns/$id'
     | '/glossary/'
@@ -107,6 +127,8 @@ export interface FileRouteTypes {
     | '/data'
     | '/notes'
     | '/quiz'
+    | '/dashboard'
+    | '/flashcard'
     | '/glossary/$id'
     | '/patterns/$id'
     | '/glossary'
@@ -117,6 +139,8 @@ export interface FileRouteTypes {
     | '/data'
     | '/notes'
     | '/quiz'
+    | '/dashboard'
+    | '/flashcard'
     | '/glossary/$id'
     | '/patterns/$id'
     | '/glossary/'
@@ -128,6 +152,8 @@ export interface RootRouteChildren {
   DataRoute: typeof DataRoute
   NotesRoute: typeof NotesRoute
   QuizRoute: typeof QuizRoute
+  DashboardRoute: typeof DashboardRoute
+  FlashcardRoute: typeof FlashcardRoute
   GlossaryIdRoute: typeof GlossaryIdRoute
   PatternsIdRoute: typeof PatternsIdRoute
   GlossaryIndexRoute: typeof GlossaryIndexRoute
@@ -162,6 +188,20 @@ declare module '@tanstack/react-router' {
       path: '/quiz'
       fullPath: '/quiz'
       preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flashcard': {
+      id: '/flashcard'
+      path: '/flashcard'
+      fullPath: '/flashcard'
+      preLoaderRoute: typeof FlashcardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/glossary/': {
@@ -200,6 +240,8 @@ const rootRouteChildren: RootRouteChildren = {
   DataRoute: DataRoute,
   NotesRoute: NotesRoute,
   QuizRoute: QuizRoute,
+  DashboardRoute: DashboardRoute,
+  FlashcardRoute: FlashcardRoute,
   GlossaryIdRoute: GlossaryIdRoute,
   PatternsIdRoute: PatternsIdRoute,
   GlossaryIndexRoute: GlossaryIndexRoute,
@@ -208,4 +250,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-

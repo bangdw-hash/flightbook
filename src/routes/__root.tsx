@@ -7,7 +7,9 @@ import {
   HeadContent,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { ArrowUpDown, Plane } from "lucide-react";
+import { useEffect } from "react";
+import { ArrowUpDown, LayoutDashboard, Plane } from "lucide-react";
+import { startTracking } from "../lib/learning";
 
 import appCss from "../styles.css?url";
 import { StoreProvider, useStore } from "../lib/store";
@@ -93,10 +95,13 @@ const NAV = [
   { to: "/glossary", label: "현장 용어집" },
   { to: "/notes", label: "나만의 용어집" },
   { to: "/quiz", label: "학습 테스트" },
+  { to: "/flashcard", label: "플래시카드" },
+  { to: "/dashboard", label: "대시보드" },
 ] as const;
 
 function Shell() {
   const { ready, saveError, saving } = useStore();
+  useEffect(() => { startTracking(); }, []);
   return (
     <div className="min-h-screen">
       <a href="#main" onClick={(event) => { event.preventDefault(); document.getElementById("main")?.focus(); }} className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 btn btn-primary">
@@ -112,10 +117,16 @@ function Shell() {
               항공기술영어 가이드북
             </span>
           </Link>
-          <Link to="/data" className="btn btn-outline shrink-0 text-sm" activeProps={{ className: "btn btn-teal shrink-0 text-sm" }}>
-            <ArrowUpDown className="h-4 w-4" aria-hidden />
-            <span>자료 관리</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link to="/dashboard" className="btn btn-outline shrink-0 text-sm" activeProps={{ className: "btn btn-teal shrink-0 text-sm" }}>
+              <LayoutDashboard className="h-4 w-4" aria-hidden />
+              <span className="sr-only sm:not-sr-only">대시보드</span>
+            </Link>
+            <Link to="/data" className="btn btn-outline shrink-0 text-sm" activeProps={{ className: "btn btn-teal shrink-0 text-sm" }}>
+              <ArrowUpDown className="h-4 w-4" aria-hidden />
+              <span>자료 관리</span>
+            </Link>
+          </div>
         </div>
         <nav aria-label="주요 메뉴" className="mx-auto max-w-5xl overflow-x-auto px-2">
           <ul className="flex min-w-max gap-1 pb-1">

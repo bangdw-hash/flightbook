@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { shortMeaning } from "@/lib/parser";
-import { NoDataState, PageTitle, Segmented, SourceBadge } from "@/components/fb";
+import { FavButton, NavArrows, NoDataState, PageTitle, PronDisplay, Segmented, SourceBadge, TtsButton } from "@/components/fb";
 import type { Term } from "@/lib/types";
 
 export const Route = createFileRoute("/glossary/$id")({
@@ -13,12 +13,21 @@ export const Route = createFileRoute("/glossary/$id")({
 
 function Detail() {
   const { id } = Route.useParams();
-  const { user, dataset, glossaryMode, setGlossaryMode, updateTerm, deleteTerm } = useStore();
+  const { user, dataset, glossaryMode, setGlossaryMode, updateTerm, deleteTerm, favorites, toggleFavoriteTerm } = useStore();
   const nav = useNavigate();
   const [reveal, setReveal] = useState(false);
   const [edit, setEdit] = useState<Term | null>(null);
-  const t = dataset?.terms.find((x) => x.id === id);
+
+  const terms = dataset?.terms ?? [];
+  const idx = terms.findIndex((x) => x.id === id);
+  const t = idx >= 0 ? terms[idx] : undefined;
+  const isFav = t ? favorites.termIds.includes(t.id) : false;
+
   if (!t) return <NoDataState />;
+
+  const prevId = idx > 0 ? terms[idx - 1].id : null;
+  const nextId = idx < terms.length - 1 ? terms[idx + 1].id : null;
+
   if (edit)
     return (
       <div className="card-paper space-y-3 p-4">
@@ -30,12 +39,36 @@ function Detail() {
         <div className="flex gap-2"><button className="btn btn-primary" onClick={() => { updateTerm({ ...edit, meanings: edit.meanings.map((m) => m.trim()).filter(Boolean) }); setEdit(null); }}>저장</button><button className="btn btn-outline" onClick={() => setEdit(null)}>취소</button></div>
       </div>
     );
+
   return (
     <>
-      <Link to="/glossary" className="text-sm text-teal">← 용어집</Link>
-      <PageTitle title={t.term} sub={<span className="inline-flex gap-1">{t.sources.map((s) => <SourceBadge key={s} s={s} />)}</span>}
-        right={<Segmented label="보기 방식" value={glossaryMode} onChange={(m) => { setGlossaryMode(m); setReveal(false); }} options={[{ value: "full", label: "전체 설명" }, { value: "short", label: "짧은 뜻" }]} />} />
+      <div className="mb-2 flex items-center justify-between">
+        <Link to="/glossary" className="text-sm text-teal">← 용어집</Link>
+        <NavArrows
+          prevHref={prevId ? `/glossary/${prevId}` : undefined}
+          nextHref={nextId ? `/glossary/${nextId}` : undefined}
+          label={`${idx + 1} / ${terms.length}`}
+        />
+      </div>
+
+      <PageTitle
+        title={t.term}
+        sub={<span className="inline-flex gap-1">{t.sources.map((s) => <SourceBadge key={s} s={s} />)}</span>}
+        right={
+          <div className="flex items-center gap-2">
+            <TtsButton text={t.term} size="sm" />
+            <FavButton active={isFav} onToggle={() => toggleFavoriteTerm(t.id)} />
+            <Segmented label="보기 방식" value={glossaryMode} onChange={(m) => { setGlossaryMode(m); setReveal(false); }} options={[{ value: "full", label: "전체 설명" }, { value: "short", label: "짧은 뜻" }]} />
+          </div>
+        }
+      />
+
+      {(t as any).ipa || (t as any).koReading ? (
+        <PronDisplay ipa={(t as any).ipa} koReading={(t as any).koReading} />
+      ) : null}
+
       <div className="mb-4"><SpeakingPractice key={t.term} text={t.term} /></div>
+
       <div className="card-paper p-4">
         {glossaryMode === "short" && !reveal ? <button className="btn btn-outline" onClick={() => setReveal(true)}>뜻 보기</button> : (
           <>
@@ -44,6 +77,7 @@ function Detail() {
           </>
         )}
       </div>
+
       {t.aliases.length > 0 && <p className="mt-3 text-sm text-muted-foreground">검색 별칭: {t.aliases.join(", ")}</p>}
       {t.patternIds.length > 0 && (
         <div className="mt-4"><h2 className="text-sm font-semibold">나오는 패턴</h2>
