@@ -141,8 +141,8 @@ describe("quiz", () => {
   it("demo has >=5 usable questions per type and scope", () => {
     for (const scope of ["pattern", "glossary", "personal"] as const)
       for (const type of ["meaning", "blank", "short"] as const) {
-        const qs = buildQuiz(quizItems(ds, demoNotes(), scope), type);
-        expect(qs.length, `${scope}/${type}`).toBe(5);
+        const qs = buildQuiz(quizItems(ds, demoNotes(), scope), type, 5);
+        expect(qs.length, `${scope}/${type}`).toBeGreaterThanOrEqual(5);
         for (const q of qs) if (q.choices) expect(new Set(q.choices).size).toBe(q.choices.length);
       }
   });
