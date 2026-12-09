@@ -32,6 +32,10 @@ export interface Term {
   sources: TermSource[];
   patternIds: string[];
   raws: string[];
+  ipa?: string;
+  koReading?: string;
+  field?: string; // e.g. "hydraulic", "engine", "airframe"
+  starred?: boolean; // ☆ 현장 주요 용어 (관리자)
 }
 
 export interface Note {
@@ -56,4 +60,37 @@ export interface Dataset {
 export interface ParseWarning {
   where: string;
   message: string;
+}
+
+export interface Favorites {
+  termIds: string[];
+  patternIds: string[];
+}
+
+export interface WrongAnswer {
+  id: string;
+  term: string;
+  meaning: string;
+  ref: string;
+  type: string;
+  addedAt: string;
+}
+
+export interface QuizSavedState {
+  questions: import("./quiz").Question[];
+  answers: string[];
+  currentIndex: number;
+  type: import("./quiz").QuizType;
+  scope: import("./quiz").QuizScope;
+  maxCount: number;
+  limitSeconds: number | null;
+  startedAt: string;
+  elapsedSeconds: number;
+  practiceMode: boolean;
+}
+
+export interface LearningHistory {
+  days: { date: string; seconds: number }[];
+  streak: number;
+  lastVisit: string;
 }

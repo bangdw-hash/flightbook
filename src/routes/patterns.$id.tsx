@@ -4,7 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { canonicalTerm } from "@/lib/parser";
-import { NoDataState, PageTitle, Segmented, SourceBadge } from "@/components/fb";
+import { FavButton, NavArrows, NoDataState, PageTitle, Segmented, SourceBadge, TtsButton, WordSentence } from "@/components/fb";
 import type { Pattern } from "@/lib/types";
 
 export const Route = createFileRoute("/patterns/$id")({
@@ -14,12 +14,21 @@ export const Route = createFileRoute("/patterns/$id")({
 
 function Detail() {
   const { id } = Route.useParams();
-  const { user, dataset, patternMode, setPatternMode, updatePattern, deletePattern } = useStore();
+  const { user, dataset, patternMode, setPatternMode, updatePattern, deletePattern, favorites, toggleFavoritePattern } = useStore();
   const nav = useNavigate();
   const [shown, setShown] = useState<Record<string, boolean>>({});
   const [edit, setEdit] = useState<Pattern | null>(null);
-  const p = dataset?.patterns.find((x) => x.id === id);
+
+  const patterns = dataset?.patterns ?? [];
+  const idx = patterns.findIndex((x) => x.id === id);
+  const p = idx >= 0 ? patterns[idx] : undefined;
+  const isFav = p ? favorites.patternIds.includes(p.id) : false;
+
   if (!p) return <NoDataState />;
+
+  const prevId = idx > 0 ? patterns[idx - 1].id : null;
+  const nextId = idx < patterns.length - 1 ? patterns[idx + 1].id : null;
+
   if (edit)
     return (
       <div className="card-paper space-y-3 p-4">
@@ -36,20 +45,44 @@ function Detail() {
         <div className="flex gap-2"><button className="btn btn-primary" onClick={() => { updatePattern(edit); setEdit(null); }}>저장</button><button className="btn btn-outline" onClick={() => setEdit(null)}>취소</button></div>
       </div>
     );
+
   return (
     <>
-      <Link to="/patterns" className="text-sm text-teal">← 패턴 목록</Link>
-      <PageTitle title={p.title} sub={<><span className="font-mono">Pattern {p.id}</span> · {p.meaning}</>}
-        right={<Segmented label="보기 방식" value={patternMode} onChange={setPatternMode} options={[{ value: "book", label: "교재형" }, { value: "review", label: "복습형" }]} />} />
+      <div className="mb-2 flex items-center justify-between">
+        <Link to="/patterns" className="text-sm text-teal">← 패턴 목록</Link>
+        <NavArrows
+          prevHref={prevId ? `/patterns/${prevId}` : undefined}
+          nextHref={nextId ? `/patterns/${nextId}` : undefined}
+          label={`${idx + 1} / ${patterns.length}`}
+        />
+      </div>
+
+      <PageTitle
+        title={p.title}
+        sub={<><span className="font-mono">Pattern {p.id}</span> · {p.meaning}</>}
+        right={
+          <div className="flex items-center gap-2">
+            <TtsButton text={p.title} size="sm" />
+            <FavButton active={isFav} onToggle={() => toggleFavoritePattern(p.id)} />
+            <Segmented label="보기 방식" value={patternMode} onChange={setPatternMode} options={[{ value: "book", label: "교재형" }, { value: "review", label: "복습형" }]} />
+          </div>
+        }
+      />
+
       {p.usage.map((u, i) => <p key={i} className="text-sm text-muted-foreground">{u}</p>)}
       <ExamplePractice key={p.id} examples={p.examples} showTranslation={patternMode === "book"} />
       <ol className="mt-4 space-y-3">
         {p.examples.map((e) => (
           <li key={e.num} className="card-paper px-4 py-3">
-            <p><span className="mr-2 font-mono text-xs text-teal">{e.num}</span>{e.en}</p>
-            <SpeakingPractice key={e.en} text={e.en} />
-            {patternMode === "book" || shown[e.num] ? <p className="mt-1 text-muted-foreground">{e.ko || "(번역 없음)"}</p>
-              : <button className="btn btn-outline mt-2 !min-h-[40px] text-sm" onClick={() => setShown({ ...shown, [e.num]: true })}>번역 보기</button>}
+            <div className="flex items-start gap-2">
+              <span className="font-mono text-xs text-teal mt-1">{e.num}</span>
+              <div className="flex-1 min-w-0">
+                <WordSentence sentence={e.en} terms={dataset?.terms ?? []} />
+                <SpeakingPractice key={e.en} text={e.en} />
+                {patternMode === "book" || shown[e.num] ? <p className="mt-1 text-muted-foreground">{e.ko || "(번역 없음)"}</p>
+                  : <button className="btn btn-outline mt-2 !min-h-[40px] text-sm" onClick={() => setShown({ ...shown, [e.num]: true })}>번역 보기</button>}
+              </div>
+            </div>
           </li>
         ))}
       </ol>

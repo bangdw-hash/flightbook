@@ -1,17 +1,60 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
-import type { Dataset, Note, Pattern, Term } from "./types";
+import type { Dataset, Favorites, Note, Pattern, QuizSavedState, Term, WrongAnswer } from "./types";
 
 type PatternMode = "book" | "review";
 type GlossaryMode = "full" | "short";
+
 interface Persisted {
   dataset: Dataset | null;
   notes: Note[];
   patternMode: PatternMode;
   glossaryMode: GlossaryMode;
+  favorites: Favorites;
+  wrongAnswers: WrongAnswer[];
 }
-const EMPTY: Persisted = { dataset: null, notes: [], patternMode: "book", glossaryMode: "full" };
+
+const EMPTY: Persisted = {
+  dataset: null,
+  notes: [],
+  patternMode: "book",
+  glossaryMode: "full",
+  favorites: { termIds: [], patternIds: [] },
+  wrongAnswers: [],
+};
+
+const LOCAL_KEY = "fb_local";
+const QUIZ_KEY = "fb_quiz";
+
+function localLoad(): Partial<Persisted> {
+  try {
+    const raw = localStorage.getItem(LOCAL_KEY);
+    return raw ? (JSON.parse(raw) as Partial<Persisted>) : {};
+  } catch { return {}; }
+}
+
+function localSave(state: Persisted): void {
+  try {
+    // Don't persist the full dataset locally - it's large
+    const { dataset: _d, ...rest } = state;
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(rest));
+  } catch {}
+}
+
+export function loadQuizState(): QuizSavedState | null {
+  try {
+    const raw = localStorage.getItem(QUIZ_KEY);
+    return raw ? (JSON.parse(raw) as QuizSavedState) : null;
+  } catch { return null; }
+}
+
+export function saveQuizState(state: QuizSavedState | null): void {
+  try {
+    if (state) localStorage.setItem(QUIZ_KEY, JSON.stringify(state));
+    else localStorage.removeItem(QUIZ_KEY);
+  } catch {}
+}
 
 interface Store extends Persisted {
   user: User | null;
@@ -28,7 +71,13 @@ interface Store extends Persisted {
   deletePattern: (id: string) => void;
   updateTerm: (term: Term) => void;
   deleteTerm: (id: string) => void;
+  toggleFavoriteTerm: (id: string) => void;
+  toggleFavoritePattern: (id: string) => void;
+  addWrongAnswer: (wa: WrongAnswer) => void;
+  clearWrongAnswers: () => void;
+  removeWrongAnswer: (id: string) => void;
 }
+
 const Context = createContext<Store | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
@@ -56,7 +105,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
     return () => data.subscription.unsubscribe();
   }, []);
-  return <AccountStore key={auth.user?.id ?? "guest"} user={auth.user} authReady={auth.loaded} textbook={book.dataset} textbookReady={book.loaded}>{children}</AccountStore>;
+
+  return (
+    <AccountStore
+      key={auth.user?.id ?? "guest"}
+      user={auth.user}
+      authReady={auth.loaded}
+      textbook={book.dataset}
+      textbookReady={book.loaded}
+    >
+      {children}
+    </AccountStore>
+  );
 }
 
 function AccountStore({ user, authReady, textbook, textbookReady, children }: {
@@ -67,13 +127,17 @@ function AccountStore({ user, authReady, textbook, textbookReady, children }: {
   children: ReactNode;
 }) {
   const id = user?.id;
-  const [state, setState] = useState<Persisted>(EMPTY);
+  const [state, setState] = useState<Persisted>(() => {
+    if (!id) return { ...EMPTY, ...localLoad() };
+    return EMPTY;
+  });
   const [loaded, setLoaded] = useState(!id);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const revision = useRef<number | null>(null);
   const saved = useRef<Persisted>(EMPTY);
 
+  // Load from Supabase when logged in
   useEffect(() => {
     const db = supabase;
     if (!db || !id) return;
@@ -96,6 +160,7 @@ function AccountStore({ user, authReady, textbook, textbookReady, children }: {
     return () => { active = false; };
   }, [id]);
 
+  // Save to Supabase when logged in
   useEffect(() => {
     const db = supabase;
     if (!db || !id || !loaded || state === saved.current || saving || saveError) return;
@@ -116,6 +181,11 @@ function AccountStore({ user, authReady, textbook, textbookReady, children }: {
     })();
   }, [id, loaded, state, saving, saveError]);
 
+  // Save to localStorage when not logged in
+  useEffect(() => {
+    if (!id) localSave(state);
+  }, [id, state]);
+
   const patch = (change: Partial<Persisted>) => setState((current) => ({ ...current, ...change }));
   const patchDataset = (update: (dataset: Dataset) => Dataset) => {
     if (!id) return;
@@ -125,21 +195,48 @@ function AccountStore({ user, authReady, textbook, textbookReady, children }: {
     });
   };
 
-  return <Context.Provider value={{
-    ...state, user, ready: authReady && (loaded || Boolean(saveError)) && textbookReady, saving,
-    saveError: saveError ?? (textbookReady && !textbook ? "기본 교재를 불러오지 못했습니다. 페이지를 새로고침해 주세요." : null),
-    dataset: state.dataset ?? textbook,
-    textbookAvailable: Boolean(textbook),
-    hasCustomDataset: Boolean(state.dataset),
-    setDataset: (dataset) => patch({ dataset }),
-    setNotes: (notes) => patch({ notes }),
-    setPatternMode: (patternMode) => patch({ patternMode }),
-    setGlossaryMode: (glossaryMode) => patch({ glossaryMode }),
-    updatePattern: (p) => patchDataset((d) => ({ ...d, patterns: d.patterns.map((x) => x.id === p.id ? p : x) })),
-    deletePattern: (id) => patchDataset((d) => ({ ...d, patterns: d.patterns.filter((x) => x.id !== id) })),
-    updateTerm: (t) => patchDataset((d) => ({ ...d, terms: d.terms.map((x) => x.id === t.id ? t : x) })),
-    deleteTerm: (id) => patchDataset((d) => ({ ...d, terms: d.terms.filter((x) => x.id !== id) })),
-  }}>{children}</Context.Provider>;
+  return (
+    <Context.Provider value={{
+      ...state,
+      user,
+      ready: authReady && (loaded || Boolean(saveError)) && textbookReady,
+      saving,
+      saveError: saveError ?? (textbookReady && !textbook ? "기본 교재를 불러오지 못했습니다. 페이지를 새로고침해 주세요." : null),
+      dataset: state.dataset ?? textbook,
+      textbookAvailable: Boolean(textbook),
+      hasCustomDataset: Boolean(state.dataset),
+      setDataset: (dataset) => patch({ dataset }),
+      setNotes: (notes) => patch({ notes }),
+      setPatternMode: (patternMode) => patch({ patternMode }),
+      setGlossaryMode: (glossaryMode) => patch({ glossaryMode }),
+      updatePattern: (p) => patchDataset((d) => ({ ...d, patterns: d.patterns.map((x) => x.id === p.id ? p : x) })),
+      deletePattern: (id) => patchDataset((d) => ({ ...d, patterns: d.patterns.filter((x) => x.id !== id) })),
+      updateTerm: (t) => patchDataset((d) => ({ ...d, terms: d.terms.map((x) => x.id === t.id ? t : x) })),
+      deleteTerm: (id) => patchDataset((d) => ({ ...d, terms: d.terms.filter((x) => x.id !== id) })),
+      toggleFavoriteTerm: (termId) => patch({
+        favorites: {
+          ...state.favorites,
+          termIds: state.favorites.termIds.includes(termId)
+            ? state.favorites.termIds.filter((x) => x !== termId)
+            : [...state.favorites.termIds, termId],
+        },
+      }),
+      toggleFavoritePattern: (patternId) => patch({
+        favorites: {
+          ...state.favorites,
+          patternIds: state.favorites.patternIds.includes(patternId)
+            ? state.favorites.patternIds.filter((x) => x !== patternId)
+            : [...state.favorites.patternIds, patternId],
+        },
+      }),
+      addWrongAnswer: (wa) => {
+        const existing = state.wrongAnswers.filter((x) => x.term !== wa.term || x.type !== wa.type);
+        patch({ wrongAnswers: [...existing, wa].slice(-200) });
+      },
+      clearWrongAnswers: () => patch({ wrongAnswers: [] }),
+      removeWrongAnswer: (id) => patch({ wrongAnswers: state.wrongAnswers.filter((x) => x.id !== id) }),
+    }}>{children}</Context.Provider>
+  );
 }
 
 export function useStore() {
