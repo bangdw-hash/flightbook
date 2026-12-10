@@ -1,86 +1,1610 @@
 {
   "source": "추가 실습 예문",
-  "note": "교재(항공기술영어용어, 김형래)에 예문이 없는 용어에 한해 항공정비·기체제작 현장 표현으로 작성한 실습 문장입니다. 교재 예문이 있는 용어는 교재 예문이 우선 표시됩니다.",
+  "note": "교재(항공기술영어용어, 김형래)의 모든 어휘·용어에 대해 항공정비·기체제작 현장에서 쓰는 실습 문장(영문+한글 해석)을 작성했습니다. 플래시카드에는 교재 예문과 함께 표시됩니다.",
   "items": {
+    "accurately": [
+      {
+        "en": "Measure the hole diameter accurately before installing the fastener.",
+        "ko": "패스너를 장착하기 전에 구멍 지름을 정확히 측정하십시오."
+      }
+    ],
+    "achieve": [
+      {
+        "en": "We need to achieve the required torque value on every bolt.",
+        "ko": "모든 볼트에서 규정 토크 값을 달성해야 합니다."
+      }
+    ],
+    "activity": [
+      {
+        "en": "Record every maintenance activity on the task card.",
+        "ko": "모든 정비 활동을 작업 카드에 기록하십시오."
+      }
+    ],
+    "adhesive": [
+      {
+        "en": "Apply a thin layer of adhesive to both bonding surfaces.",
+        "ko": "양쪽 접착면에 접착제를 얇게 도포하십시오."
+      }
+    ],
+    "aerospace": [
+      {
+        "en": "Our company supplies wing parts to the aerospace industry.",
+        "ko": "당사는 항공우주산업에 날개 부품을 공급합니다."
+      }
+    ],
+    "aid": [
+      {
+        "en": "Use this visual aid to check the correct rivet pattern.",
+        "ko": "이 작업 보조 자료를 이용해 올바른 리벳 배열을 확인하십시오."
+      }
+    ],
+    "alone": [
+      {
+        "en": "Do not lift the panel alone; ask for help.",
+        "ko": "패널을 혼자 들지 말고 도움을 요청하십시오."
+      }
+    ],
     "angle": [
-      { "en": "Install the angle on the frame web and check the fastener pattern against the drawing.", "ko": "앵글을 프레임 웹에 장착하고 도면과 대조하여 패스너 배열을 확인하십시오." },
-      { "en": "The angle was cracked at the bend radius, so we have to replace it.", "ko": "앵글의 절곡부(벤드 반경)에 균열이 생겨서 교체해야 합니다." }
+      {
+        "en": "Install the angle on the frame web and check the fastener pattern against the drawing.",
+        "ko": "앵글을 프레임 웹에 장착하고 도면과 대조하여 패스너 배열을 확인하십시오."
+      },
+      {
+        "en": "The angle was cracked at the bend radius, so we have to replace it.",
+        "ko": "앵글의 절곡부(벤드 반경)에 균열이 생겨서 교체해야 합니다."
+      }
+    ],
+    "anodizing": [
+      {
+        "en": "The part must go through anodizing before priming.",
+        "ko": "이 부품은 프라이머 도장 전에 아노다이징을 거쳐야 합니다."
+      }
+    ],
+    "applicable": [
+      {
+        "en": "Follow all applicable steps in the maintenance manual.",
+        "ko": "정비 매뉴얼의 해당되는 모든 단계를 따르십시오."
+      }
+    ],
+    "apply": [
+      {
+        "en": "Apply sealant along the edge of the fitting.",
+        "ko": "피팅 가장자리를 따라 실런트를 도포하십시오."
+      }
+    ],
+    "approval": [
+      {
+        "en": "You need engineering approval before you change the repair.",
+        "ko": "수리 방법을 변경하기 전에 기술부서의 승인이 필요합니다."
+      }
+    ],
+    "arrangement": [
+      {
+        "en": "Check the arrangement of the parts before final assembly.",
+        "ko": "최종 조립 전에 부품 배치를 확인하십시오."
+      }
+    ],
+    "assemble": [
+      {
+        "en": "Assemble the bracket and the clip according to the drawing.",
+        "ko": "도면에 따라 브래킷과 클립을 조립하십시오."
+      }
+    ],
+    "assembly": [
+      {
+        "en": "The wing assembly will be moved to the next station tomorrow.",
+        "ko": "날개 조립체는 내일 다음 작업장으로 이동됩니다."
+      }
+    ],
+    "attach": [
+      {
+        "en": "Attach the inspection tag to the rejected part.",
+        "ko": "불합격 부품에 검사 태그를 부착하십시오."
+      }
+    ],
+    "attention": [
+      {
+        "en": "Pay attention to the torque sequence when you tighten the bolts.",
+        "ko": "볼트를 조일 때 토크 순서에 주의하십시오."
+      }
+    ],
+    "attitude": [
+      {
+        "en": "A good safety attitude prevents most accidents in the hangar.",
+        "ko": "올바른 안전 태도는 격납고 사고 대부분을 예방합니다."
+      }
+    ],
+    "avoid": [
+      {
+        "en": "Avoid scratching the skin when you remove the old sealant.",
+        "ko": "기존 실런트를 제거할 때 외피가 긁히지 않도록 하십시오."
+      }
+    ],
+    "bagging": [
+      {
+        "en": "Check the vacuum bagging for leaks before curing the composite.",
+        "ko": "복합재를 경화하기 전에 진공 배깅에 누설이 없는지 확인하십시오."
+      }
     ],
     "bare": [
-      { "en": "Do not touch the bare aluminum surface with your bare hands before priming.", "ko": "프라이머를 칠하기 전에는 표면처리되지 않은 알루미늄 면을 맨손으로 만지지 마십시오." },
-      { "en": "This part is bare, so it needs chemical conversion coating before painting.", "ko": "이 부품은 표면처리가 안 된 상태이므로 도장 전에 화성피막처리가 필요합니다." }
+      {
+        "en": "Do not touch the bare aluminum surface with your bare hands before priming.",
+        "ko": "프라이머를 칠하기 전에는 표면처리되지 않은 알루미늄 면을 맨손으로 만지지 마십시오."
+      },
+      {
+        "en": "This part is bare, so it needs chemical conversion coating before painting.",
+        "ko": "이 부품은 표면처리가 안 된 상태이므로 도장 전에 화성피막처리가 필요합니다."
+      }
     ],
     "blueprint": [
-      { "en": "Check the part number on the blueprint before you start drilling.", "ko": "드릴 작업을 시작하기 전에 청사진(도면)의 부품번호를 확인하십시오." },
-      { "en": "We still keep the old blueprints for the legacy aircraft in the engineering library.", "ko": "구형 항공기의 옛 청사진 도면은 아직 기술 자료실에 보관하고 있습니다." }
+      {
+        "en": "Check the part number on the blueprint before you start drilling.",
+        "ko": "드릴 작업을 시작하기 전에 청사진(도면)의 부품번호를 확인하십시오."
+      },
+      {
+        "en": "We still keep the old blueprints for the legacy aircraft in the engineering library.",
+        "ko": "구형 항공기의 옛 청사진 도면은 아직 기술 자료실에 보관하고 있습니다."
+      }
+    ],
+    "bonded part": [
+      {
+        "en": "Inspect the bonded part for voids with a tap test.",
+        "ko": "탭 테스트로 본딩 부품에 공극이 없는지 검사하십시오."
+      }
+    ],
+    "bonding": [
+      {
+        "en": "The surface must be clean and dry before bonding.",
+        "ko": "본딩 전에 표면이 깨끗하고 건조해야 합니다."
+      }
     ],
     "burr": [
-      { "en": "Remove all burrs from the hole edges with a deburring tool.", "ko": "디버링 툴로 구멍 가장자리의 버어를 모두 제거하십시오." },
-      { "en": "A burr between the two parts can create a gap after riveting.", "ko": "두 부품 사이에 버어가 남아 있으면 리벳 작업 후 틈새가 생길 수 있습니다." }
+      {
+        "en": "Remove all burrs from the hole edges with a deburring tool.",
+        "ko": "디버링 툴로 구멍 가장자리의 버어를 모두 제거하십시오."
+      },
+      {
+        "en": "A burr between the two parts can create a gap after riveting.",
+        "ko": "두 부품 사이에 버어가 남아 있으면 리벳 작업 후 틈새가 생길 수 있습니다."
+      }
+    ],
+    "business card": [
+      {
+        "en": "The customer's inspector gave me his business card.",
+        "ko": "고객사 검사관이 제게 명함을 주었습니다."
+      }
+    ],
+    "buyer": [
+      {
+        "en": "The buyer asked for an updated delivery schedule.",
+        "ko": "구매 담당자가 갱신된 납품 일정을 요청했습니다."
+      }
+    ],
+    "careful": [
+      {
+        "en": "Be careful not to drop tools into the fuel tank.",
+        "ko": "연료 탱크 안으로 공구를 떨어뜨리지 않도록 조심하십시오."
+      }
+    ],
+    "cause": [
+      {
+        "en": "We have to find the cause of the oversize hole.",
+        "ko": "오버사이즈 구멍의 원인을 찾아야 합니다."
+      }
+    ],
+    "change": [
+      {
+        "en": "Do not change the drilling sequence without approval.",
+        "ko": "승인 없이 드릴 작업 순서를 바꾸지 마십시오."
+      }
+    ],
+    "check": [
+      {
+        "en": "Check the torque stripe on each fitting.",
+        "ko": "각 피팅의 토크 표시선을 점검하십시오."
+      }
+    ],
+    "chemical": [
+      {
+        "en": "Wear gloves and goggles when you handle chemical strippers.",
+        "ko": "화학 박리제를 다룰 때는 장갑과 보안경을 착용하십시오."
+      }
+    ],
+    "chemical conversion coating": [
+      {
+        "en": "Touch up the bare area with chemical conversion coating.",
+        "ko": "노출된 부위를 화성피막처리 용액으로 보수 도포하십시오."
+      }
+    ],
+    "chemical milling": [
+      {
+        "en": "Chemical milling reduces the skin thickness without machining.",
+        "ko": "화학적 밀링은 기계 가공 없이 외피 두께를 줄입니다."
+      }
+    ],
+    "chip": [
+      {
+        "en": "Clean all metal chips from the area after drilling.",
+        "ko": "드릴 작업 후 해당 부위의 금속 칩을 모두 청소하십시오."
+      }
+    ],
+    "clamp": [
+      {
+        "en": "Clamp the parts together before you drill the holes.",
+        "ko": "구멍을 뚫기 전에 부품들을 클램프로 고정하십시오."
+      }
+    ],
+    "cleaning": [
+      {
+        "en": "Solvent cleaning is required before applying sealant.",
+        "ko": "실런트를 도포하기 전에 솔벤트 세척이 필요합니다."
+      }
+    ],
+    "cmm": [
+      {
+        "en": "The fitting will be measured on the CMM tomorrow morning.",
+        "ko": "그 피팅은 내일 아침 3차원 측정기(CMM)로 측정할 예정입니다."
+      }
+    ],
+    "coating brush": [
+      {
+        "en": "Use a clean coating brush to apply the primer on small areas.",
+        "ko": "작은 부위에는 깨끗한 코팅용 붓으로 프라이머를 칠하십시오."
+      }
+    ],
+    "composite": [
+      {
+        "en": "Composite parts need a special drill bit to prevent delamination.",
+        "ko": "복합재 부품은 층간 분리를 막기 위해 전용 드릴 비트가 필요합니다."
+      }
+    ],
+    "contact": [
+      {
+        "en": "Contact the engineering department if the damage exceeds the limits.",
+        "ko": "손상이 한계를 초과하면 기술부서에 연락하십시오."
+      }
+    ],
+    "contaminant": [
+      {
+        "en": "Remove any contaminant from the surface before painting.",
+        "ko": "도장 전에 표면의 오염 물질을 모두 제거하십시오."
+      }
+    ],
+    "contour": [
+      {
+        "en": "Check the skin contour with a template after the repair.",
+        "ko": "수리 후 형판으로 외피 윤곽을 점검하십시오."
+      }
     ],
     "conversation": [
-      { "en": "Daily English conversation with the customer's inspector is part of our job.", "ko": "고객사 검사관과의 일상 영어 회화도 우리 업무의 일부입니다." },
-      { "en": "I had a short conversation with the QA inspector about the nonconformance.", "ko": "부적합 사항에 대해 품질보증(QA) 검사관과 짧게 대화를 나눴습니다." }
+      {
+        "en": "Daily English conversation with the customer's inspector is part of our job.",
+        "ko": "고객사 검사관과의 일상 영어 회화도 우리 업무의 일부입니다."
+      },
+      {
+        "en": "I had a short conversation with the QA inspector about the nonconformance.",
+        "ko": "부적합 사항에 대해 품질보증(QA) 검사관과 짧게 대화를 나눴습니다."
+      }
+    ],
+    "conversion": [
+      {
+        "en": "The conversion coating must be applied within 24 hours after cleaning.",
+        "ko": "화성피막은 세척 후 24시간 이내에 적용해야 합니다."
+      }
+    ],
+    "correct": [
+      {
+        "en": "Make sure you have the correct part number before installation.",
+        "ko": "장착 전에 올바른 부품번호인지 확인하십시오."
+      }
+    ],
+    "correction": [
+      {
+        "en": "Send the drawing correction request to the design team.",
+        "ko": "도면 수정 요청서를 설계팀에 보내십시오."
+      }
+    ],
+    "correctly": [
+      {
+        "en": "Make sure the cotter pin is installed correctly.",
+        "ko": "코터 핀이 바르게 장착되었는지 확인하십시오."
+      }
+    ],
+    "cost": [
+      {
+        "en": "Rework increases the cost of the project.",
+        "ko": "재작업은 프로젝트 비용을 증가시킵니다."
+      }
+    ],
+    "countersink": [
+      {
+        "en": "Check the countersink depth with a microstop cutter.",
+        "ko": "마이크로스톱 커터로 카운터싱크 깊이를 확인하십시오."
+      }
+    ],
+    "cover": [
+      {
+        "en": "This specification covers all sealing operations on the wing.",
+        "ko": "이 규격서는 날개의 모든 실링 작업을 다룹니다."
+      }
     ],
     "crack": [
-      { "en": "A crack was found near the fastener hole during the visual inspection.", "ko": "육안검사 중 패스너 구멍 근처에서 균열이 발견되었습니다." },
-      { "en": "Measure the crack length and report it to the engineering department.", "ko": "균열 길이를 측정하여 기술부서에 보고하십시오." }
+      {
+        "en": "A crack was found near the fastener hole during the visual inspection.",
+        "ko": "육안검사 중 패스너 구멍 근처에서 균열이 발견되었습니다."
+      },
+      {
+        "en": "Measure the crack length and report it to the engineering department.",
+        "ko": "균열 길이를 측정하여 기술부서에 보고하십시오."
+      }
+    ],
+    "cure": [
+      {
+        "en": "Let the sealant cure for 72 hours before the leak test.",
+        "ko": "누설 시험 전에 실런트를 72시간 동안 경화시키십시오."
+      }
+    ],
+    "customer": [
+      {
+        "en": "The customer will witness the final inspection.",
+        "ko": "고객이 최종 검사에 입회할 예정입니다."
+      }
+    ],
+    "damage": [
+      {
+        "en": "Report any damage found during the walk-around inspection.",
+        "ko": "외부 점검 중 발견된 손상은 모두 보고하십시오."
+      }
+    ],
+    "deburr": [
+      {
+        "en": "Deburr both sides of the hole before riveting.",
+        "ko": "리벳 작업 전에 구멍 양쪽 면의 버어를 제거하십시오."
+      }
+    ],
+    "defect": [
+      {
+        "en": "Mark the defect location on the inspection sheet.",
+        "ko": "검사 시트에 결함 위치를 표시하십시오."
+      }
+    ],
+    "deliver": [
+      {
+        "en": "We have to deliver the ship-set to the customer by next Friday.",
+        "ko": "다음 주 금요일까지 해당 납품 호기를 고객에게 인도해야 합니다."
+      }
+    ],
+    "delivery schedule": [
+      {
+        "en": "The delivery schedule is tight because of the rework.",
+        "ko": "재작업 때문에 납품 일정이 빠듯합니다."
+      }
+    ],
+    "depth": [
+      {
+        "en": "Measure the depth of the corrosion pit with a depth gauge.",
+        "ko": "깊이 게이지로 부식 피트의 깊이를 측정하십시오."
+      }
+    ],
+    "describe": [
+      {
+        "en": "Describe the discrepancy clearly in the nonconformance report.",
+        "ko": "부적합 보고서에 불일치 내용을 명확히 기술하십시오."
+      }
+    ],
+    "design": [
+      {
+        "en": "The design of this bracket was changed in the latest revision.",
+        "ko": "이 브래킷의 설계는 최신 개정판에서 변경되었습니다."
+      }
+    ],
+    "detail": [
+      {
+        "en": "Check the detail number on the parts list.",
+        "ko": "부품 목록에서 단품 번호를 확인하십시오."
+      }
+    ],
+    "detail part": [
+      {
+        "en": "Each detail part must have its identification number.",
+        "ko": "각 단품에는 식별 번호가 있어야 합니다."
+      }
+    ],
+    "dimension": [
+      {
+        "en": "Verify every critical dimension against the drawing.",
+        "ko": "모든 주요 치수를 도면과 대조하여 확인하십시오."
+      }
+    ],
+    "dimple": [
+      {
+        "en": "Dimple the thin skin instead of countersinking it.",
+        "ko": "얇은 외피는 카운터싱크 대신 딤플 가공하십시오."
+      }
+    ],
+    "dimple/dimpling": [
+      {
+        "en": "Dimpling is used when the skin is too thin for countersinking.",
+        "ko": "외피가 카운터싱크하기에 너무 얇을 때 딤플링을 사용합니다."
+      }
+    ],
+    "direction": [
+      {
+        "en": "Install the bolt in the direction shown on the drawing.",
+        "ko": "도면에 표시된 방향으로 볼트를 장착하십시오."
+      }
+    ],
+    "discrepancy": [
+      {
+        "en": "Write up the discrepancy before you close the panel.",
+        "ko": "패널을 닫기 전에 불일치(결함) 사항을 기록하십시오."
+      }
+    ],
+    "discuss": [
+      {
+        "en": "Let's discuss the repair options with the engineer.",
+        "ko": "기술자와 수리 방안을 의논합시다."
+      }
+    ],
+    "disposition": [
+      {
+        "en": "Wait for the MRB disposition before you rework the part.",
+        "ko": "부품을 재작업하기 전에 MRB의 처리 결정을 기다리십시오."
+      }
+    ],
+    "drawing": [
+      {
+        "en": "Use the latest revision of the drawing.",
+        "ko": "도면은 최신 개정판을 사용하십시오."
+      }
+    ],
+    "drill": [
+      {
+        "en": "Drill a pilot hole with a number 40 drill bit.",
+        "ko": "40번 드릴 비트로 파일럿 구멍을 뚫으십시오."
+      }
+    ],
+    "drilling": [
+      {
+        "en": "Use cutting fluid when drilling titanium.",
+        "ko": "티타늄을 드릴 가공할 때는 절삭유를 사용하십시오."
+      }
     ],
     "edge distance": [
-      { "en": "The minimum edge distance for this rivet is two times the rivet diameter.", "ko": "이 리벳의 최소 연거리(E/D)는 리벳 지름의 두 배입니다." },
-      { "en": "The edge distance is out of tolerance, so I need to issue an NCR.", "ko": "연거리가 허용 공차를 벗어났으므로 NCR(부적합 보고서)을 발행해야 합니다." }
+      {
+        "en": "The minimum edge distance for this rivet is two times the rivet diameter.",
+        "ko": "이 리벳의 최소 연거리(E/D)는 리벳 지름의 두 배입니다."
+      },
+      {
+        "en": "The edge distance is out of tolerance, so I need to issue an NCR.",
+        "ko": "연거리가 허용 공차를 벗어났으므로 NCR(부적합 보고서)을 발행해야 합니다."
+      }
+    ],
+    "ensure": [
+      {
+        "en": "Ensure that all tools are accounted for before closing the panel.",
+        "ko": "패널을 닫기 전에 모든 공구를 회수했는지 반드시 확인하십시오."
+      }
+    ],
+    "eop": [
+      {
+        "en": "Trim the skin along the EOP line.",
+        "ko": "EOP(부품 끝단) 선을 따라 외피를 트림하십시오."
+      }
+    ],
+    "equipment": [
+      {
+        "en": "Calibrate the test equipment before you use it.",
+        "ko": "시험 장비는 사용 전에 교정하십시오."
+      }
+    ],
+    "exact": [
+      {
+        "en": "Write down the exact location of the crack.",
+        "ko": "균열의 정확한 위치를 기록하십시오."
+      }
+    ],
+    "fastener": [
+      {
+        "en": "Install the fastener with the head on the outboard side.",
+        "ko": "패스너 머리가 외측을 향하도록 장착하십시오."
+      }
+    ],
+    "fastening": [
+      {
+        "en": "Fastening must be completed before the sealing operation.",
+        "ko": "체결 작업은 실링 공정 전에 완료되어야 합니다."
+      }
     ],
     "feeler gage / feeler gauge": [
-      { "en": "Use a feeler gauge to measure the gap between the skin and the frame.", "ko": "필러 게이지(간극 게이지)로 외피와 프레임 사이의 틈새를 측정하십시오." },
-      { "en": "The gap was checked with a 0.004-inch feeler gage and it was within limits.", "ko": "0.004인치 필러 게이지로 틈새를 점검했으며 허용 한계 이내였습니다." }
+      {
+        "en": "Use a feeler gauge to measure the gap between the skin and the frame.",
+        "ko": "필러 게이지(간극 게이지)로 외피와 프레임 사이의 틈새를 측정하십시오."
+      },
+      {
+        "en": "The gap was checked with a 0.004-inch feeler gage and it was within limits.",
+        "ko": "0.004인치 필러 게이지로 틈새를 점검했으며 허용 한계 이내였습니다."
+      }
+    ],
+    "fill out": [
+      {
+        "en": "Fill out the inspection record after each task.",
+        "ko": "각 작업이 끝나면 검사 기록서를 작성하십시오."
+      }
+    ],
+    "filler gauge": [
+      {
+        "en": "Measure the gap with a filler gauge (feeler gauge).",
+        "ko": "틈새 게이지(필러 게이지)로 틈새를 측정하십시오."
+      }
+    ],
+    "final size": [
+      {
+        "en": "Ream the hole to final size after drilling the pilot hole.",
+        "ko": "파일럿 구멍을 뚫은 뒤 리머로 최종 치수까지 가공하십시오."
+      }
+    ],
+    "finish": [
+      {
+        "en": "Finish the sealing before the end of the shift.",
+        "ko": "근무 교대 전에 실링 작업을 마치십시오."
+      }
+    ],
+    "fix": [
+      {
+        "en": "Fix the panel in the jig before drilling.",
+        "ko": "드릴 작업 전에 패널을 지그에 고정하십시오."
+      }
+    ],
+    "flushness": [
+      {
+        "en": "Check the flushness of the rivet heads with a dial indicator.",
+        "ko": "다이얼 인디케이터로 리벳 머리의 평편도를 점검하십시오."
+      }
+    ],
+    "follow": [
+      {
+        "en": "Follow the torque sequence in the manual.",
+        "ko": "매뉴얼의 토크 순서를 준수하십시오."
+      }
+    ],
+    "for reference": [
+      {
+        "en": "This sketch is for reference only; use the official drawing.",
+        "ko": "이 스케치는 참고용이므로 공식 도면을 사용하십시오."
+      }
+    ],
+    "form": [
+      {
+        "en": "Fill in this form when you return the tool.",
+        "ko": "공구를 반납할 때 이 양식을 작성하십시오."
+      }
+    ],
+    "fuselage": [
+      {
+        "en": "The crack was found on the lower fuselage skin.",
+        "ko": "균열은 동체 하부 외피에서 발견되었습니다."
+      }
+    ],
+    "gap": [
+      {
+        "en": "The gap between the parts must not exceed 0.005 inch.",
+        "ko": "부품 사이의 틈은 0.005인치를 넘으면 안 됩니다."
+      }
+    ],
+    "gauge": [
+      {
+        "en": "Use a go/no-go gauge to check the hole size.",
+        "ko": "고/노고 게이지로 구멍 크기를 확인하십시오."
+      }
+    ],
+    "give up": [
+      {
+        "en": "Don't give up; check the wiring diagram one more time.",
+        "ko": "포기하지 말고 배선도를 한 번 더 확인해 보십시오."
+      }
+    ],
+    "grain direction": [
+      {
+        "en": "Check the grain direction before you bend the sheet.",
+        "ko": "판재를 굽히기 전에 입자 결 방향을 확인하십시오."
+      }
+    ],
+    "grip length": [
+      {
+        "en": "Select a bolt with the correct grip length for the stack-up.",
+        "ko": "적층 두께에 맞는 그립 길이의 볼트를 선택하십시오."
+      }
+    ],
+    "hardness": [
+      {
+        "en": "The hardness of the part was below the minimum value.",
+        "ko": "부품의 경도가 최소값보다 낮았습니다."
+      }
+    ],
+    "hardness test": [
+      {
+        "en": "Perform a hardness test after heat treatment.",
+        "ko": "열처리 후 경도 시험을 실시하십시오."
+      }
+    ],
+    "hole": [
+      {
+        "en": "The hole is elongated, so it must be reworked.",
+        "ko": "구멍이 길쭉하게 늘어나서 재작업해야 합니다."
+      }
+    ],
+    "i&r": [
+      {
+        "en": "This bracket is an I&R part, so it can be replaced without rework.",
+        "ko": "이 브래킷은 I&R(호환·교체 가능) 부품이므로 재작업 없이 교체할 수 있습니다."
+      }
+    ],
+    "identification number": [
+      {
+        "en": "Mark the identification number on the part with an ink stamp.",
+        "ko": "부품에 잉크 스탬프로 식별 번호를 표기하십시오."
+      }
+    ],
+    "impossible": [
+      {
+        "en": "It is impossible to reach that fastener without removing the panel.",
+        "ko": "패널을 떼지 않고는 그 패스너에 손이 닿지 않습니다."
+      }
+    ],
+    "improve": [
+      {
+        "en": "We changed the drilling method to improve hole quality.",
+        "ko": "구멍 품질을 개선하기 위해 드릴 작업 방법을 바꿨습니다."
+      }
+    ],
+    "incorporate": [
+      {
+        "en": "Incorporate the engineering change into the next ship-set.",
+        "ko": "기술 변경 사항을 다음 납품 호기부터 반영하십시오."
+      }
+    ],
+    "inspect": [
+      {
+        "en": "Inspect the area for corrosion after removing the sealant.",
+        "ko": "실런트를 제거한 후 부식이 있는지 해당 부위를 검사하십시오."
+      }
+    ],
+    "inspection area": [
+      {
+        "en": "Move the finished assemblies to the inspection area.",
+        "ko": "완성된 조립체를 검사장으로 옮기십시오."
+      }
+    ],
+    "inspector": [
+      {
+        "en": "Call the inspector before you close the access panel.",
+        "ko": "점검 패널을 닫기 전에 검사원을 부르십시오."
+      }
+    ],
+    "install": [
+      {
+        "en": "Install new O-rings whenever you open the line.",
+        "ko": "라인을 분리할 때마다 새 O-링을 장착하십시오."
+      }
+    ],
+    "installation": [
+      {
+        "en": "Installation of the hinge must be checked by QA.",
+        "ko": "힌지 장착은 품질보증(QA)의 확인을 받아야 합니다."
+      }
     ],
     "installation drawing": [
-      { "en": "Refer to the installation drawing for the fastener type and installation sequence.", "ko": "패스너 종류와 장착 순서는 장착도(Installation Drawing)를 참조하십시오." },
-      { "en": "The parts list on the installation drawing shows every part number for this assembly.", "ko": "장착도의 부품 목록에 이 조립체의 모든 부품번호가 나와 있습니다." }
+      {
+        "en": "Refer to the installation drawing for the fastener type and installation sequence.",
+        "ko": "패스너 종류와 장착 순서는 장착도(Installation Drawing)를 참조하십시오."
+      },
+      {
+        "en": "The parts list on the installation drawing shows every part number for this assembly.",
+        "ko": "장착도의 부품 목록에 이 조립체의 모든 부품번호가 나와 있습니다."
+      }
+    ],
+    "instead of": [
+      {
+        "en": "Use a hand drill instead of the drill motor in this tight area.",
+        "ko": "이 좁은 부위에서는 드릴 모터 대신 핸드 드릴을 사용하십시오."
+      }
+    ],
+    "instruct": [
+      {
+        "en": "The supervisor will instruct you on the new procedure.",
+        "ko": "감독자가 새 절차에 대해 지시할 것입니다."
+      }
+    ],
+    "instruction": [
+      {
+        "en": "Read the work instruction before you start the job.",
+        "ko": "작업을 시작하기 전에 작업 지시서를 읽으십시오."
+      }
+    ],
+    "interrupt": [
+      {
+        "en": "Don't interrupt the sealing operation once you start it.",
+        "ko": "실링 작업은 일단 시작하면 중단하지 마십시오."
+      }
+    ],
+    "investigation": [
+      {
+        "en": "The investigation showed that the wrong drill bit was used.",
+        "ko": "조사 결과 잘못된 드릴 비트가 사용된 것으로 밝혀졌습니다."
+      }
+    ],
+    "jig": [
+      {
+        "en": "Load the skin panel into the assembly jig.",
+        "ko": "외피 패널을 조립 지그에 장착하십시오."
+      }
+    ],
+    "keep up with": [
+      {
+        "en": "It is hard to keep up with the production rate this month.",
+        "ko": "이번 달은 생산 속도를 따라가기가 어렵습니다."
+      }
+    ],
+    "later": [
+      {
+        "en": "We will install the access panel later after the leak test.",
+        "ko": "점검 패널은 누설 시험 후에 나중에 장착하겠습니다."
+      }
+    ],
+    "layout": [
+      {
+        "en": "Mark the rivet layout with a pencil, not a scribe.",
+        "ko": "리벳 배치는 스크라이버가 아닌 연필로 표시하십시오."
+      }
+    ],
+    "learn": [
+      {
+        "en": "New mechanics learn riveting on practice panels first.",
+        "ko": "신입 정비사는 먼저 연습용 패널에서 리벳 작업을 배웁니다."
+      }
+    ],
+    "load": [
+      {
+        "en": "Load the parts onto the cart carefully.",
+        "ko": "부품을 카트에 조심스럽게 실으십시오."
+      }
+    ],
+    "loading": [
+      {
+        "en": "Loading of the assembly into the fixture takes two people.",
+        "ko": "조립체를 치구에 로딩하려면 두 사람이 필요합니다."
+      }
+    ],
+    "loading condition": [
+      {
+        "en": "Check the loading condition of the part in the fixture.",
+        "ko": "치구에 놓인 부품의 로딩 상태를 확인하십시오."
+      }
+    ],
+    "locate": [
+      {
+        "en": "Locate the frame station on the drawing first.",
+        "ko": "먼저 도면에서 프레임 스테이션 위치를 찾으십시오."
+      }
+    ],
+    "machining": [
+      {
+        "en": "The fitting needs additional machining to remove the step.",
+        "ko": "그 피팅은 단차 제거를 위해 추가 기계 가공이 필요합니다."
+      }
+    ],
+    "magnetic": [
+      {
+        "en": "Use a magnetic pick-up tool to recover the dropped nut.",
+        "ko": "떨어진 너트는 자석 픽업 공구로 회수하십시오."
+      }
+    ],
+    "major": [
+      {
+        "en": "This is a major repair, so engineering approval is required.",
+        "ko": "이것은 대수리이므로 기술부서 승인이 필요합니다."
+      }
+    ],
+    "major assembly": [
+      {
+        "en": "The wing is joined to the fuselage at the major assembly stage.",
+        "ko": "날개는 주 조립 단계에서 동체에 결합됩니다."
+      }
+    ],
+    "man-hours": [
+      {
+        "en": "This repair will take about twelve man-hours.",
+        "ko": "이 수리에는 약 12인시(man-hours)가 소요됩니다."
+      }
+    ],
+    "man-power": [
+      {
+        "en": "We need more man-power to finish the job on time.",
+        "ko": "작업을 제때 끝내려면 인력이 더 필요합니다."
+      }
+    ],
+    "manage": [
+      {
+        "en": "The planner manages the work packages for each aircraft.",
+        "ko": "플래너가 항공기별 작업 패키지를 관리합니다."
+      }
+    ],
+    "manual": [
+      {
+        "en": "Refer to the structural repair manual for the allowable damage.",
+        "ko": "허용 손상 한계는 구조수리교범(SRM)을 참조하십시오."
+      }
+    ],
+    "mask": [
+      {
+        "en": "Mask the windows before you start painting.",
+        "ko": "도장을 시작하기 전에 창문을 마스킹하십시오."
+      }
+    ],
+    "material": [
+      {
+        "en": "Check the material type on the parts list before cutting.",
+        "ko": "절단하기 전에 부품 목록에서 재료 종류를 확인하십시오."
+      }
+    ],
+    "material condition": [
+      {
+        "en": "The material condition must be T3 for this part.",
+        "ko": "이 부품의 소재 상태는 T3여야 합니다."
+      }
+    ],
+    "measure": [
+      {
+        "en": "Measure the gap at three points along the edge.",
+        "ko": "가장자리를 따라 세 지점에서 틈새를 측정하십시오."
+      }
+    ],
+    "measuring equipment": [
+      {
+        "en": "All measuring equipment must have a valid calibration label.",
+        "ko": "모든 측정 장비에는 유효한 교정 라벨이 있어야 합니다."
+      }
+    ],
+    "mechanic": [
+      {
+        "en": "The mechanic replaced the damaged hinge.",
+        "ko": "정비사가 손상된 힌지를 교체했습니다."
+      }
+    ],
+    "method": [
+      {
+        "en": "This repair method is approved by the manufacturer.",
+        "ko": "이 수리 방법은 제작사의 승인을 받았습니다."
+      }
+    ],
+    "mismatch": [
+      {
+        "en": "There is a mismatch between the hole and the fitting.",
+        "ko": "구멍과 피팅 사이에 위치 불일치가 있습니다."
+      }
+    ],
+    "mistake": [
+      {
+        "en": "Report any mistake immediately; don't try to hide it.",
+        "ko": "실수는 숨기지 말고 즉시 보고하십시오."
+      }
+    ],
+    "model": [
+      {
+        "en": "Compare the part with the 3D model before inspection.",
+        "ko": "검사 전에 부품을 3D 모델과 비교하십시오."
+      }
+    ],
+    "mpi": [
+      {
+        "en": "MPI is used to find surface cracks on steel parts.",
+        "ko": "자분탐상검사(MPI)는 강철 부품의 표면 균열을 찾는 데 사용됩니다."
+      }
+    ],
+    "mrb": [
+      {
+        "en": "The MRB decided to use the part as is.",
+        "ko": "MRB(자재 심의 위원회)는 해당 부품을 현 상태대로 사용하기로 결정했습니다."
+      }
+    ],
+    "nc": [
+      {
+        "en": "The NC machine will cut the new fitting tonight.",
+        "ko": "NC(수치 제어) 기계가 오늘 밤 새 피팅을 가공할 예정입니다."
+      }
     ],
     "ndi / ndt": [
-      { "en": "The repaired area must be inspected by NDI before the aircraft returns to service.", "ko": "항공기를 운항에 복귀시키기 전에 수리 부위를 비파괴검사(NDI)로 검사해야 합니다." },
-      { "en": "An eddy current NDT found a small crack under the paint.", "ko": "와전류 비파괴검사(NDT)에서 도장 아래의 작은 균열이 발견되었습니다." }
+      {
+        "en": "The repaired area must be inspected by NDI before the aircraft returns to service.",
+        "ko": "항공기를 운항에 복귀시키기 전에 수리 부위를 비파괴검사(NDI)로 검사해야 합니다."
+      },
+      {
+        "en": "An eddy current NDT found a small crack under the paint.",
+        "ko": "와전류 비파괴검사(NDT)에서 도장 아래의 작은 균열이 발견되었습니다."
+      }
     ],
     "nick": [
-      { "en": "There is a small nick on the leading edge, so blend it out within the limits.", "ko": "앞전에 작은 V자형 흠집(닉)이 있으니 허용 한계 내에서 블렌딩하여 제거하십시오." },
-      { "en": "Record the depth and location of each nick on the inspection sheet.", "ko": "각 흠집(닉)의 깊이와 위치를 검사 시트에 기록하십시오." }
+      {
+        "en": "There is a small nick on the leading edge, so blend it out within the limits.",
+        "ko": "앞전에 작은 V자형 흠집(닉)이 있으니 허용 한계 내에서 블렌딩하여 제거하십시오."
+      },
+      {
+        "en": "Record the depth and location of each nick on the inspection sheet.",
+        "ko": "각 흠집(닉)의 깊이와 위치를 검사 시트에 기록하십시오."
+      }
+    ],
+    "nutplate": [
+      {
+        "en": "Replace the stripped nutplate on the access panel.",
+        "ko": "점검 패널의 나사산이 손상된 너트 플레이트를 교체하십시오."
+      }
+    ],
+    "occur": [
+      {
+        "en": "Corrosion often occurs under the floor panels near the galley.",
+        "ko": "부식은 갤리 근처 바닥 패널 아래에서 자주 발생합니다."
+      }
+    ],
+    "official": [
+      {
+        "en": "Please send the report to my official e-mail address.",
+        "ko": "보고서는 제 공용 이메일 주소로 보내 주십시오."
+      }
+    ],
+    "on time": [
+      {
+        "en": "The aircraft must be released on time for the morning flight.",
+        "ko": "항공기는 아침 비행편에 맞춰 정시에 출고되어야 합니다."
+      }
+    ],
+    "open": [
+      {
+        "en": "Open the access panel to inspect the hydraulic line.",
+        "ko": "유압 라인을 검사하기 위해 점검 패널을 여십시오."
+      }
+    ],
+    "operate": [
+      {
+        "en": "Only trained people may operate the riveting machine.",
+        "ko": "교육받은 인원만 리벳팅 기계를 작동할 수 있습니다."
+      }
+    ],
+    "operation": [
+      {
+        "en": "Complete the drilling operation before the sealing operation.",
+        "ko": "실링 공정 전에 드릴 공정을 완료하십시오."
+      }
+    ],
+    "option": [
+      {
+        "en": "The engineer gave us two repair options.",
+        "ko": "기술자가 두 가지 수리 방안을 제시했습니다."
+      }
+    ],
+    "order": [
+      {
+        "en": "We ordered new bushings from the supplier.",
+        "ko": "공급업체에 새 부싱을 주문했습니다."
+      }
+    ],
+    "overnight": [
+      {
+        "en": "Leave the sealant to cure overnight.",
+        "ko": "실런트를 밤새 경화되도록 두십시오."
+      }
+    ],
+    "overtime": [
+      {
+        "en": "We will need overtime to finish this check.",
+        "ko": "이번 점검을 끝내려면 초과 근무가 필요합니다."
+      }
+    ],
+    "packing": [
+      {
+        "en": "Use protective packing to avoid damage during shipping.",
+        "ko": "운송 중 손상을 막기 위해 보호용 포장재를 사용하십시오."
+      }
+    ],
+    "paint": [
+      {
+        "en": "Do not paint over the identification plate.",
+        "ko": "식별 명판 위에는 페인트를 칠하지 마십시오."
+      }
+    ],
+    "painting": [
+      {
+        "en": "Painting is not allowed until the primer is fully dry.",
+        "ko": "프라이머가 완전히 마르기 전에는 도장할 수 없습니다."
+      }
+    ],
+    "per": [
+      {
+        "en": "Torque the bolts per the maintenance manual.",
+        "ko": "정비 매뉴얼에 따라 볼트를 토크하십시오."
+      }
+    ],
+    "perform": [
+      {
+        "en": "Perform a leak check after installing the fitting.",
+        "ko": "피팅 장착 후 누설 점검을 수행하십시오."
+      }
+    ],
+    "performance": [
+      {
+        "en": "The new drill bits improved cutting performance.",
+        "ko": "새 드릴 비트로 절삭 성능이 향상되었습니다."
+      }
+    ],
+    "pitch layout": [
+      {
+        "en": "Check the pitch layout before drilling the rivet holes.",
+        "ko": "리벳 구멍을 뚫기 전에 피치 레이아웃을 확인하십시오."
+      }
+    ],
+    "planning sheet": [
+      {
+        "en": "Sign the planning sheet after each operation.",
+        "ko": "각 공정이 끝나면 작업 공정표에 서명하십시오."
+      }
+    ],
+    "preparation": [
+      {
+        "en": "Surface preparation is the key to good bonding.",
+        "ko": "표면 준비가 좋은 본딩의 핵심입니다."
+      }
+    ],
+    "pressure": [
+      {
+        "en": "Check the tire pressure when the tires are cold.",
+        "ko": "타이어 압력은 타이어가 식었을 때 점검하십시오."
+      }
+    ],
+    "primer": [
+      {
+        "en": "Apply one coat of primer to the repair area.",
+        "ko": "수리 부위에 프라이머를 한 번 도포하십시오."
+      }
+    ],
+    "prior": [
+      {
+        "en": "Get QA approval prior to closing the panel.",
+        "ko": "패널을 닫기 전에 사전에 QA 승인을 받으십시오."
+      }
+    ],
+    "procedure": [
+      {
+        "en": "Follow the lockout procedure before working on the system.",
+        "ko": "계통 작업 전에 잠금(lockout) 절차를 따르십시오."
+      }
+    ],
+    "proceed": [
+      {
+        "en": "Do not proceed to the next step until the inspector signs off.",
+        "ko": "검사원이 서명하기 전에는 다음 단계로 진행하지 마십시오."
+      }
+    ],
+    "process": [
+      {
+        "en": "The anodizing process takes about two hours.",
+        "ko": "아노다이징 공정은 약 두 시간이 걸립니다."
+      }
+    ],
+    "promote": [
+      {
+        "en": "Good teamwork promotes safety on the shop floor.",
+        "ko": "좋은 팀워크는 생산 현장의 안전을 촉진합니다."
+      }
+    ],
+    "protect": [
+      {
+        "en": "Protect the open lines with caps.",
+        "ko": "분리된 라인은 캡으로 막아 보호하십시오."
+      }
+    ],
+    "psi": [
+      {
+        "en": "Pressurize the system to 3,000 psi.",
+        "ko": "계통을 3,000 psi로 가압하십시오."
+      }
+    ],
+    "qa": [
+      {
+        "en": "QA must buy off the job before the aircraft is released.",
+        "ko": "항공기 출고 전에 품질보증(QA)이 작업을 최종 승인해야 합니다."
+      }
+    ],
+    "qar": [
+      {
+        "en": "Attach a copy of the QAR to the work package.",
+        "ko": "작업 패키지에 품질 보증 보고서(QAR) 사본을 첨부하십시오."
+      }
+    ],
+    "quality": [
+      {
+        "en": "Quality is everyone's responsibility on the shop floor.",
+        "ko": "품질은 생산 현장 모든 사람의 책임입니다."
+      }
     ],
     "quality report": [
-      { "en": "Attach the quality report to the work order before final inspection.", "ko": "최종 검사 전에 품질 보고서를 작업지시서에 첨부하십시오." },
-      { "en": "The customer asked us to send the quality report on the nonconforming parts by Friday.", "ko": "고객사가 부적합 부품에 대한 품질 보고서를 금요일까지 보내 달라고 요청했습니다." }
+      {
+        "en": "Attach the quality report to the work order before final inspection.",
+        "ko": "최종 검사 전에 품질 보고서를 작업지시서에 첨부하십시오."
+      },
+      {
+        "en": "The customer asked us to send the quality report on the nonconforming parts by Friday.",
+        "ko": "고객사가 부적합 부품에 대한 품질 보고서를 금요일까지 보내 달라고 요청했습니다."
+      }
+    ],
+    "quickly": [
+      {
+        "en": "Clean up spilled hydraulic fluid quickly.",
+        "ko": "흘린 유압유는 신속하게 닦아내십시오."
+      }
     ],
     "reamer": [
-      { "en": "Drill a pilot hole first, and then finish it to size with a reamer.", "ko": "먼저 파일럿 구멍을 뚫은 다음 리머로 규정 치수까지 마무리 가공하십시오." },
-      { "en": "Check the reamer size before you ream the hole for the close-tolerance bolt.", "ko": "정밀 공차 볼트용 구멍을 리밍하기 전에 리머 치수를 확인하십시오." }
+      {
+        "en": "Drill a pilot hole first, and then finish it to size with a reamer.",
+        "ko": "먼저 파일럿 구멍을 뚫은 다음 리머로 규정 치수까지 마무리 가공하십시오."
+      },
+      {
+        "en": "Check the reamer size before you ream the hole for the close-tolerance bolt.",
+        "ko": "정밀 공차 볼트용 구멍을 리밍하기 전에 리머 치수를 확인하십시오."
+      }
+    ],
+    "receive": [
+      {
+        "en": "We received the replacement parts this morning.",
+        "ko": "오늘 아침 교체 부품을 받았습니다."
+      }
+    ],
+    "receiving inspection report": [
+      {
+        "en": "The receiving inspection report shows that the material is acceptable.",
+        "ko": "수입 검사 보고서에 따르면 그 자재는 합격입니다."
+      }
+    ],
+    "reject": [
+      {
+        "en": "The inspector rejected the part because of a deep scratch.",
+        "ko": "깊은 긁힘 때문에 검사원이 그 부품을 불합격 처리했습니다."
+      }
+    ],
+    "removing": [
+      {
+        "en": "Removing the old rivets without damaging the hole takes skill.",
+        "ko": "구멍을 손상시키지 않고 기존 리벳을 제거하는 데는 숙련이 필요합니다."
+      }
+    ],
+    "repair": [
+      {
+        "en": "Repair the damage according to the SRM.",
+        "ko": "구조수리교범(SRM)에 따라 손상을 수리하십시오."
+      }
+    ],
+    "replace": [
+      {
+        "en": "Replace the worn bushing with a new one.",
+        "ko": "마모된 부싱을 새것으로 교체하십시오."
+      }
+    ],
+    "require": [
+      {
+        "en": "This task requires two qualified mechanics.",
+        "ko": "이 작업에는 자격을 갖춘 정비사 두 명이 필요합니다."
+      }
+    ],
+    "requirement": [
+      {
+        "en": "Check the inspection requirement on the work card.",
+        "ko": "작업 카드에서 검사 요구 사항을 확인하십시오."
+      }
+    ],
+    "resolve": [
+      {
+        "en": "We have to resolve this discrepancy before delivery.",
+        "ko": "납품 전에 이 불일치 사항을 해결해야 합니다."
+      }
+    ],
+    "review": [
+      {
+        "en": "The engineer will review the repair drawing today.",
+        "ko": "기술자가 오늘 수리 도면을 검토할 예정입니다."
+      }
+    ],
+    "rework": [
+      {
+        "en": "Rework the hole to the next oversize.",
+        "ko": "구멍을 다음 오버사이즈로 재작업하십시오."
+      }
+    ],
+    "right": [
+      {
+        "en": "Make sure you are using the right sealant for the fuel tank.",
+        "ko": "연료 탱크용으로 맞는 실런트를 사용하고 있는지 확인하십시오."
+      }
     ],
     "rigid": [
-      { "en": "The bracket must be rigid enough to support the hydraulic line.", "ko": "브래킷은 유압 라인을 지지할 수 있을 만큼 단단해야 합니다." },
-      { "en": "Our company follows rigid quality standards for every repair.", "ko": "당사는 모든 수리 작업에 엄격한 품질 기준을 적용합니다." }
+      {
+        "en": "The bracket must be rigid enough to support the hydraulic line.",
+        "ko": "브래킷은 유압 라인을 지지할 수 있을 만큼 단단해야 합니다."
+      },
+      {
+        "en": "Our company follows rigid quality standards for every repair.",
+        "ko": "당사는 모든 수리 작업에 엄격한 품질 기준을 적용합니다."
+      }
+    ],
+    "rigidity": [
+      {
+        "en": "Add a support to keep the rigidity of the structure during the repair.",
+        "ko": "수리 중 구조물의 강성을 유지하기 위해 지지대를 추가하십시오."
+      }
+    ],
+    "rivet gun": [
+      {
+        "en": "Adjust the air pressure of the rivet gun before riveting.",
+        "ko": "리벳 작업 전에 리벳 건의 공기압을 조정하십시오."
+      }
     ],
     "rivet shanking": [
-      { "en": "Check for rivet shanking with a feeler gauge after installing the rivets.", "ko": "리벳 장착 후 필러 게이지로 리벳 생킹 여부를 점검하십시오." },
-      { "en": "Rivet shanking was found because the parts were not clamped tightly before riveting.", "ko": "리벳 작업 전에 부품을 단단히 고정하지 않아서 리벳 생킹이 발견되었습니다." }
+      {
+        "en": "Check for rivet shanking with a feeler gauge after installing the rivets.",
+        "ko": "리벳 장착 후 필러 게이지로 리벳 생킹 여부를 점검하십시오."
+      },
+      {
+        "en": "Rivet shanking was found because the parts were not clamped tightly before riveting.",
+        "ko": "리벳 작업 전에 부품을 단단히 고정하지 않아서 리벳 생킹이 발견되었습니다."
+      }
+    ],
+    "root cause": [
+      {
+        "en": "Find the root cause, not just the symptom.",
+        "ko": "증상만이 아니라 근본 원인을 찾으십시오."
+      }
+    ],
+    "routing": [
+      {
+        "en": "Check the wire routing against the wiring diagram.",
+        "ko": "배선도와 대조하여 전선 배선 경로를 점검하십시오."
+      }
+    ],
+    "save": [
+      {
+        "en": "Using the correct tool will save time.",
+        "ko": "올바른 공구를 사용하면 시간을 절약할 수 있습니다."
+      }
+    ],
+    "scale": [
+      {
+        "en": "Use a steel scale to measure the edge distance.",
+        "ko": "강철 자로 연거리를 측정하십시오."
+      }
+    ],
+    "scrap": [
+      {
+        "en": "Scrap the part if the crack is longer than the limit.",
+        "ko": "균열이 한계보다 길면 부품을 폐기하십시오."
+      }
+    ],
+    "scratch": [
+      {
+        "en": "Don't scratch the clad layer when you remove the sealant.",
+        "ko": "실런트를 제거할 때 클래드 층을 긁지 마십시오."
+      }
+    ],
+    "sealant": [
+      {
+        "en": "Apply fillet sealant along all seams in the fuel tank.",
+        "ko": "연료 탱크의 모든 이음부를 따라 필렛 실런트를 도포하십시오."
+      }
+    ],
+    "sealing": [
+      {
+        "en": "Sealing must be done within the application time of the sealant.",
+        "ko": "실링은 실런트의 작업 가능 시간 내에 완료해야 합니다."
+      }
+    ],
+    "sealing operation": [
+      {
+        "en": "Clean the area with solvent before the sealing operation.",
+        "ko": "실링 공정 전에 솔벤트로 해당 부위를 세척하십시오."
+      }
+    ],
+    "sequence": [
+      {
+        "en": "Tighten the bolts in a crisscross sequence.",
+        "ko": "볼트를 대각선 순서로 조이십시오."
+      }
     ],
     "sheet metal": [
-      { "en": "Sheet metal thicker than 0.25 inch is called a plate.", "ko": "두께가 0.25인치를 넘는 판금은 플레이트라고 합니다." },
-      { "en": "The sheet metal shop will fabricate a new doubler for this repair.", "ko": "판금 작업장에서 이번 수리에 쓸 새 더블러를 제작할 예정입니다." }
+      {
+        "en": "Sheet metal thicker than 0.25 inch is called a plate.",
+        "ko": "두께가 0.25인치를 넘는 판금은 플레이트라고 합니다."
+      },
+      {
+        "en": "The sheet metal shop will fabricate a new doubler for this repair.",
+        "ko": "판금 작업장에서 이번 수리에 쓸 새 더블러를 제작할 예정입니다."
+      }
+    ],
+    "ship": [
+      {
+        "en": "The assembly will be shipped to the customer next week.",
+        "ko": "그 조립체는 다음 주에 고객에게 출하될 예정입니다."
+      }
+    ],
+    "ship-set": [
+      {
+        "en": "We are short of one bracket for this ship-set.",
+        "ko": "이번 납품 호기분에 브래킷 하나가 부족합니다."
+      }
+    ],
+    "shipping": [
+      {
+        "en": "Check the parts for damage before shipping.",
+        "ko": "출하 전에 부품에 손상이 없는지 점검하십시오."
+      }
+    ],
+    "shop aid tool": [
+      {
+        "en": "Return the shop aid tool to the tool crib after use.",
+        "ko": "현장 보조 공구는 사용 후 공구실에 반납하십시오."
+      }
+    ],
+    "shop floor": [
+      {
+        "en": "Safety glasses are required on the shop floor.",
+        "ko": "생산 현장에서는 보안경 착용이 필수입니다."
+      }
+    ],
+    "shop order": [
+      {
+        "en": "Check the shop order number before you start the job.",
+        "ko": "작업 시작 전에 작업 지시서 번호를 확인하십시오."
+      }
+    ],
+    "situation": [
+      {
+        "en": "Explain the situation to your supervisor right away.",
+        "ko": "상황을 즉시 감독자에게 설명하십시오."
+      }
+    ],
+    "skip": [
+      {
+        "en": "Never skip an inspection step to save time.",
+        "ko": "시간을 아끼려고 검사 단계를 건너뛰지 마십시오."
+      }
     ],
     "soldering": [
-      { "en": "Clean the wire ends thoroughly before soldering.", "ko": "납땜하기 전에 전선 끝을 깨끗하게 세척하십시오." },
-      { "en": "Poor soldering can cause an intermittent fault in the connector.", "ko": "납땜 불량은 커넥터의 간헐적 결함을 일으킬 수 있습니다." }
+      {
+        "en": "Clean the wire ends thoroughly before soldering.",
+        "ko": "납땜하기 전에 전선 끝을 깨끗하게 세척하십시오."
+      },
+      {
+        "en": "Poor soldering can cause an intermittent fault in the connector.",
+        "ko": "납땜 불량은 커넥터의 간헐적 결함을 일으킬 수 있습니다."
+      }
+    ],
+    "solid rivet": [
+      {
+        "en": "Install the solid rivet with a rivet gun and a bucking bar.",
+        "ko": "리벳 건과 버킹 바로 솔리드 리벳을 장착하십시오."
+      }
+    ],
+    "solve": [
+      {
+        "en": "We solved the leak problem by replacing the seal.",
+        "ko": "실을 교체해서 누설 문제를 해결했습니다."
+      }
+    ],
+    "space": [
+      {
+        "en": "There is not enough space to use a torque wrench here.",
+        "ko": "이곳은 토크 렌치를 쓸 공간이 충분하지 않습니다."
+      }
+    ],
+    "specification": [
+      {
+        "en": "The specification requires a primer thickness of 0.6 to 0.9 mil.",
+        "ko": "규격서는 프라이머 두께를 0.6~0.9 mil로 요구합니다."
+      }
     ],
     "splice": [
-      { "en": "Install a splice to reinforce the damaged stringer.", "ko": "손상된 스트링어를 보강하기 위해 스플라이스를 장착하십시오." },
-      { "en": "The splice must overlap the damaged area by at least three rows of fasteners.", "ko": "스플라이스는 손상 부위를 최소 패스너 3열 이상 겹쳐야 합니다." }
+      {
+        "en": "Install a splice to reinforce the damaged stringer.",
+        "ko": "손상된 스트링어를 보강하기 위해 스플라이스를 장착하십시오."
+      },
+      {
+        "en": "The splice must overlap the damaged area by at least three rows of fasteners.",
+        "ko": "스플라이스는 손상 부위를 최소 패스너 3열 이상 겹쳐야 합니다."
+      }
+    ],
+    "spray gun": [
+      {
+        "en": "Clean the spray gun right after painting.",
+        "ko": "도장 직후 스프레이 건을 세척하십시오."
+      }
+    ],
+    "stage": [
+      {
+        "en": "The fuselage is now at the final assembly stage.",
+        "ko": "동체는 현재 최종 조립 단계에 있습니다."
+      }
+    ],
+    "step": [
+      {
+        "en": "Do not step on the flap; use a work stand.",
+        "ko": "플랩을 밟지 말고 작업대를 사용하십시오."
+      }
+    ],
+    "structure": [
+      {
+        "en": "Inspect the surrounding structure for hidden damage.",
+        "ko": "주변 구조물에 숨은 손상이 없는지 검사하십시오."
+      }
+    ],
+    "structure assembly": [
+      {
+        "en": "Structure assembly starts after all detail parts are received.",
+        "ko": "구조 조립은 모든 단품이 입고된 후 시작됩니다."
+      }
+    ],
+    "subject": [
+      {
+        "en": "The subject of today's training is fuel tank sealing.",
+        "ko": "오늘 교육의 주제는 연료 탱크 실링입니다."
+      }
+    ],
+    "succeed": [
+      {
+        "en": "The second leak test succeeded after we resealed the joint.",
+        "ko": "이음부를 다시 실링한 후 두 번째 누설 시험은 성공했습니다."
+      }
+    ],
+    "supervisor": [
+      {
+        "en": "Ask your supervisor before you change the work sequence.",
+        "ko": "작업 순서를 바꾸기 전에 감독자에게 물어보십시오."
+      }
+    ],
+    "support": [
+      {
+        "en": "Support the aileron while you remove the hinge bolts.",
+        "ko": "힌지 볼트를 제거하는 동안 에일러론을 받쳐 주십시오."
+      }
+    ],
+    "surface": [
+      {
+        "en": "The surface must be free of oil and dust.",
+        "ko": "표면에는 기름과 먼지가 없어야 합니다."
+      }
     ],
     "surface treatment": [
-      { "en": "All new parts need surface treatment before they go to the paint shop.", "ko": "모든 신규 부품은 도장 공장으로 보내기 전에 표면처리를 해야 합니다." },
-      { "en": "Anodizing is the most common surface treatment for aluminum parts.", "ko": "아노다이징은 알루미늄 부품에 가장 널리 쓰이는 표면처리입니다." }
+      {
+        "en": "All new parts need surface treatment before they go to the paint shop.",
+        "ko": "모든 신규 부품은 도장 공장으로 보내기 전에 표면처리를 해야 합니다."
+      },
+      {
+        "en": "Anodizing is the most common surface treatment for aluminum parts.",
+        "ko": "아노다이징은 알루미늄 부품에 가장 널리 쓰이는 표면처리입니다."
+      }
+    ],
+    "teach": [
+      {
+        "en": "Can you teach me how to use the rivet shaver?",
+        "ko": "리벳 셰이버 사용법을 가르쳐 주시겠습니까?"
+      }
+    ],
+    "technique": [
+      {
+        "en": "This riveting technique reduces skin damage.",
+        "ko": "이 리벳 작업 기법은 외피 손상을 줄여 줍니다."
+      }
+    ],
+    "temperature": [
+      {
+        "en": "Check the room temperature before applying the adhesive.",
+        "ko": "접착제를 도포하기 전에 실내 온도를 확인하십시오."
+      }
+    ],
+    "title": [
+      {
+        "en": "Write the title of the specification on the report.",
+        "ko": "보고서에 규격서 제목을 적으십시오."
+      }
+    ],
+    "tooling": [
+      {
+        "en": "The tooling must be inspected before production starts.",
+        "ko": "생산 시작 전에 치공구를 검사해야 합니다."
+      }
     ],
     "topcoat": [
-      { "en": "Apply the topcoat within 24 hours after the primer has dried.", "ko": "프라이머가 건조된 후 24시간 이내에 상도(탑코트)를 도장하십시오." },
-      { "en": "The topcoat has runs and orange peel, so it must be sanded and repainted.", "ko": "상도에 흘러내림과 오렌지 필 현상이 있어 샌딩 후 재도장해야 합니다." }
+      {
+        "en": "Apply the topcoat within 24 hours after the primer has dried.",
+        "ko": "프라이머가 건조된 후 24시간 이내에 상도(탑코트)를 도장하십시오."
+      },
+      {
+        "en": "The topcoat has runs and orange peel, so it must be sanded and repainted.",
+        "ko": "상도에 흘러내림과 오렌지 필 현상이 있어 샌딩 후 재도장해야 합니다."
+      }
+    ],
+    "torque wrench": [
+      {
+        "en": "Check the calibration date of the torque wrench.",
+        "ko": "토크 렌치의 교정 일자를 확인하십시오."
+      }
+    ],
+    "transportation": [
+      {
+        "en": "Secure the assembly for transportation to the paint shop.",
+        "ko": "도장 공장으로 운송할 수 있도록 조립체를 고정하십시오."
+      }
+    ],
+    "trim": [
+      {
+        "en": "Trim the excess material along the scribe line.",
+        "ko": "스크라이브 선을 따라 여분의 재료를 잘라내십시오."
+      }
+    ],
+    "turn off": [
+      {
+        "en": "Turn off the electrical power before you disconnect the connector.",
+        "ko": "커넥터를 분리하기 전에 전원을 끄십시오."
+      }
+    ],
+    "until": [
+      {
+        "en": "Do not move the aircraft until the jacks are removed.",
+        "ko": "잭을 제거할 때까지 항공기를 움직이지 마십시오."
+      }
+    ],
+    "use": [
+      {
+        "en": "Use only approved solvents for cleaning.",
+        "ko": "세척에는 승인된 솔벤트만 사용하십시오."
+      }
+    ],
+    "verify": [
+      {
+        "en": "Verify the part number before installation.",
+        "ko": "장착 전에 부품번호를 확인하십시오."
+      }
+    ],
+    "visual aid": [
+      {
+        "en": "A visual aid is posted at each workstation.",
+        "ko": "각 작업대에 작업 보조 문서가 게시되어 있습니다."
+      }
+    ],
+    "washer": [
+      {
+        "en": "Install a washer under the nut.",
+        "ko": "너트 아래에 와셔를 장착하십시오."
+      }
+    ],
+    "watch": [
+      {
+        "en": "Watch the pressure gauge while you pressurize the system.",
+        "ko": "계통을 가압하는 동안 압력계를 지켜보십시오."
+      }
+    ],
+    "wear": [
+      {
+        "en": "Check the brake for wear at every A-check.",
+        "ko": "매 A점검마다 브레이크 마모 상태를 점검하십시오."
+      }
+    ],
+    "work overtime": [
+      {
+        "en": "We may have to work overtime this weekend.",
+        "ko": "이번 주말에는 잔업을 해야 할 수도 있습니다."
+      }
+    ],
+    "worker": [
+      {
+        "en": "Every worker must attend the safety briefing.",
+        "ko": "모든 작업자는 안전 교육에 참석해야 합니다."
+      }
     ]
   }
 }

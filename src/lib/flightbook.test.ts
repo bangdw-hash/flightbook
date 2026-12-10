@@ -200,7 +200,7 @@ describe("practice examples", () => {
       expect(list.length).toBeGreaterThan(0);
       for (const e of list) {
         expect(e.ko.trim().length).toBeGreaterThan(0);
-        const names = key.split(" / ");
+        const names = key.split(/\s*\/\s*/);
         expect(names.some((n) => mentionsTerm(e.en, n)), `${key}: ${e.en}`).toBe(true);
       }
     }
@@ -231,5 +231,12 @@ describe("splitWord digits", () => {
   it("keeps a number that belongs to the Korean meaning", () => {
     expect(splitWord("⬩ CMM(Coordinate Measuring Machine) 3차원 측정기")).toMatchObject({ en: "CMM(Coordinate Measuring Machine)", ko: "3차원 측정기" });
     expect(splitWord("⬩ dwell 하강")).toMatchObject({ en: "dwell", ko: "하강" });
+  });
+});
+
+describe("practice coverage", () => {
+  it("covers glossary spellings used in the live textbook", () => {
+    for (const t of ["Feeler Gauge", "NDT", "Angle", "Countersink", "Drilling", "Jig", "Primer", "Sealing", "Washer", "dimple", "CMM (Coordinate Measuring Machine)", "EOP (End of Part)", "QA (Quality Assurance)"])
+      expect(practiceExamples(t).length, t).toBeGreaterThan(0);
   });
 });
