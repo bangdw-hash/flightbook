@@ -1,0 +1,266 @@
+{
+  "note": "자동 매칭으로 찾기 어려운 예문의 한국어 대응 표현(용어 → 영어 예문 → 한국어 강조 구간, 여러 개는 | 로 구분)",
+  "items": {
+    "contour": {
+      "I am going to inspect dimensions and contour per CATIA data.": "곡면"
+    },
+    "aid": {
+      "I am looking forward to scrapping that shop aid tool.": "보조",
+      "Use this visual aid to check the correct rivet pattern.": "보조 자료"
+    },
+    "buyer": {
+      "The buyer asked for an updated delivery schedule.": "구매 담당자"
+    },
+    "quickly": {
+      "I am looking forward to receiving the part quickly.": "빨리",
+      "Clean up spilled hydraulic fluid quickly.": "신속하게"
+    },
+    "ship": {
+      "The assembly will be shipped to the customer next week.": "출하될"
+    },
+    "right": {
+      "Make sure you are using the right sealant for the fuel tank.": "맞는"
+    },
+    "correct": {
+      "Make sure you have the correct part number before installation.": "올바른"
+    },
+    "load": {
+      "Are you sure the inspection result of loading condition?": "로딩",
+      "Load the parts onto the cart carefully.": "실으십시오"
+    },
+    "mechanic": {
+      "I tried to instruct all of the mechanics.": "작업자",
+      "The mechanic replaced the damaged hinge.": "정비사"
+    },
+    "trim": {
+      "I tried to trim EOP line per specification.": "트림",
+      "Trim the excess material along the scribe line.": "잘라내십시오"
+    },
+    "fix": {
+      "I'll be able to fix your NC program.": "수정할"
+    },
+    "aerospace": {
+      "I’ll check the packing for transportation to aerospace company.": "항공회사"
+    },
+    "shipping": {
+      "Check the parts for damage before shipping.": "출하"
+    },
+    "supervisor": {
+      "Ask your supervisor before you change the work sequence.": "감독자"
+    },
+    "finish": {
+      "I won’t give up on this job until I am finished.": "마무리할"
+    },
+    "learn": {
+      "I can’t believe how quickly that new inspector learned how to do her job.": "배웠다는",
+      "New mechanics learn riveting on practice panels first.": "배웁니다"
+    },
+    "on time": {
+      "I can’t believe that we finished that job on time.": "제 시간에",
+      "The aircraft must be released on time for the morning flight.": "정시에"
+    },
+    "interrupt": {
+      "Don't interrupt the sealing operation once you start it.": "중단하지"
+    },
+    "cover": {
+      "This specification covers all sealing operations on the wing.": "다룹니다"
+    },
+    "design": {
+      "I can’t wait to see that new helicopter design.": "디자인"
+    },
+    "painting": {
+      "I can’t wait to review the planning sheet for painting.": "페인트 작업"
+    },
+    "applicable": {
+      "Follow all applicable steps in the maintenance manual.": "해당되는"
+    },
+    "planning sheet": {
+      "Can I help you review the planning sheet?": "공정 시트"
+    },
+    "official": {
+      "Can you give me your official e-mail address?": "공용",
+      "Please send the report to my official e-mail address.": "공용"
+    },
+    "requirement": {
+      "Can you give me the requirement of packing condition?": "요구 조건",
+      "Check the inspection requirement on the work card.": "요구 사항"
+    },
+    "fill out": {
+      "Can you tell me how to fill out this form please?": "쓰는",
+      "Fill out the inspection record after each task.": "작성하십시오"
+    },
+    "dimple": {
+      "Dimple the thin skin instead of countersinking it.": "딤플 가공하십시오"
+    },
+    "open": {
+      "Can you show me how to open this computer program please?": "여는",
+      "Open the access panel to inspect the hydraulic line.": "여십시오"
+    },
+    "operation": {
+      "I don’t mind doing this operation alone.": "일하는"
+    },
+    "turn off": {
+      "Would you mind if I turn off the equipment?": "꺼도"
+    },
+    "apply": {
+      "Apply sealant along the edge of the fitting.": "도포하십시오"
+    },
+    "cure": {
+      "I like to apply sealant at night so it can cure overnight.": "건조될"
+    },
+    "overnight": {
+      "I like to apply sealant at night so it can cure overnight.": "밤새",
+      "Leave the sealant to cure overnight.": "밤새"
+    },
+    "temperature": {
+      "I like to rivet early before the temperature rises.": "더워지기"
+    },
+    "alone": {
+      "I prefer to work alone.": "혼자",
+      "Do not lift the panel alone; ask for help.": "혼자"
+    },
+    "depth": {
+      "I think we should discuss this issue in more depth.": "깊게"
+    },
+    "impossible": {
+      "It is impossible to reach that fastener without removing the panel.": "닿지 않습니다"
+    },
+    "option": {
+      "The engineer gave us two repair options.": "방안"
+    },
+    "avoid": {
+      "I think you should proceed more slowly to avoid mistakes In the future.": "줄이기",
+      "Avoid scratching the skin when you remove the old sealant.": "않도록 하십시오"
+    },
+    "mask": {
+      "Mask the windows before you start painting.": "마스킹하십시오"
+    },
+    "skip": {
+      "I’m thinking of skipping that operation at this time.": "생략하려고"
+    },
+    "install": {
+      "I think I might have to call the inspector for a check before I install that part.": "체결하기"
+    },
+    "instead of": {
+      "I think I might be better off using that shorter drill instead of this one.": "보다는"
+    },
+    "support": {
+      "I think I might need support from you to do this job.": "도움",
+      "Support the aileron while you remove the hinge bolts.": "받쳐"
+    },
+    "composite": {
+      "Composite parts need a special drill bit to prevent delamination.": "복합재"
+    },
+    "reject": {
+      "Why do you think this assembly was rejected?": "불합격",
+      "The inspector rejected the part because of a deep scratch.": "불합격 처리했습니다"
+    },
+    "clamp": {
+      "I want to use that clamping method to ensure a no gaps at next assembly.": "클램핑"
+    },
+    "ensure": {
+      "I want to use that clamping method to ensure a no gaps at next assembly.": "없애기",
+      "Ensure that all tools are accounted for before closing the panel.": "반드시 확인하십시오"
+    },
+    "per": {
+      "Torque the bolts per the maintenance manual.": "따라"
+    },
+    "describe": {
+      "Describe the discrepancy clearly in the nonconformance report.": "기술하십시오"
+    },
+    "major": {
+      "When do you want to finish major assembly?": "주",
+      "This is a major repair, so engineering approval is required.": "대수리"
+    },
+    "major assembly": {
+      "The wing is joined to the fuselage at the major assembly stage.": "주 조립"
+    },
+    "paint": {
+      "When do you want to paint that assembly?": "도장하길"
+    },
+    "investigation": {
+      "Why do you want to scrap this part without MRB investigation?": "심의"
+    },
+    "replace": {
+      "Why do you want to see that part replaced?": "교체",
+      "Replace the worn bushing with a new one.": "교체하십시오"
+    },
+    "change": {
+      "I’m too old to change jobs now.": "바꿀"
+    },
+    "arrangement": {
+      "I’ll take care of the arrangements for delivering the finished part.": "관련 업무",
+      "Check the arrangement of the parts before final assembly.": "배치"
+    },
+    "deliver": {
+      "I’ll take care of the arrangements for delivering the finished part.": "선적",
+      "We have to deliver the ship-set to the customer by next Friday.": "인도해야"
+    },
+    "bagging": {
+      "Check the vacuum bagging for leaks before curing the composite.": "배깅"
+    },
+    "manual": {
+      "Refer to the structural repair manual for the allowable damage.": "구조수리교범"
+    },
+    "surface": {
+      "I don’t care about surface preparation for adhesive bonding per specification.": "작업면"
+    },
+    "direction": {
+      "I hope I can verify grain direction per drawing.": "결"
+    },
+    "routing": {
+      "Check the wire routing against the wiring diagram.": "배선 경로"
+    },
+    "teach": {
+      "You promised to teach me how to fix that discrepancy.": "가르쳐",
+      "Can you teach me how to use the rivet shaver?": "가르쳐"
+    },
+    "keep up with": {
+      "It is hard to keep up with the production rate this month.": "따라가기",
+      "You’ll have to improve your performance to keep up with me.": "나와함께 계속해서"
+    },
+    "performance": {
+      "You’ll have to improve your performance to keep up with me.": "능력"
+    },
+    "conversion": {
+      "The conversion coating must be applied within 24 hours after cleaning.": "화성피막"
+    },
+    "rigidity": {
+      "You'll need to attach to structure with setup hardware to maintain rigidity.": "견고하게",
+      "Add a support to keep the rigidity of the structure during the repair.": "강성"
+    },
+    "inspection area": {
+      "Do you need to go to the inspection area?": "검사 장소"
+    },
+    "magnetic": {
+      "Do you need to perform magnetic particle inspection(MPI)?": "자분"
+    },
+    "topcoat": {
+      "Apply the topcoat within 24 hours after the primer has dried.": "상도(탑코트)"
+    },
+    "drill": {
+      "Drill a pilot hole with a number 40 drill bit.": "드릴 비트|뚫으십시오"
+    },
+    "edge distance": {
+      "The minimum edge distance for this rivet is two times the rivet diameter.": "연거리(E/D)",
+      "The edge distance is out of tolerance, so I need to issue an NCR.": "연거리"
+    },
+    "feeler gage / feeler gauge": {
+      "Use a feeler gauge to measure the gap between the skin and the frame.": "필러 게이지(간극 게이지)",
+      "The gap was checked with a 0.004-inch feeler gage and it was within limits.": "필러 게이지"
+    },
+    "chemical conversion coating": {
+      "Touch up the bare area with chemical conversion coating.": "화성피막처리 용액"
+    },
+    "qa": {
+      "QA must buy off the job before the aircraft is released.": "품질보증(QA)"
+    },
+    "ndi / ndt": {
+      "The repaired area must be inspected by NDI before the aircraft returns to service.": "비파괴검사(NDI)",
+      "An eddy current NDT found a small crack under the paint.": "비파괴검사(NDT)"
+    },
+    "deburr": {
+      "Deburr both sides of the hole before riveting.": "버어를 제거하십시오"
+    }
+  }
+}

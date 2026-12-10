@@ -370,3 +370,13 @@
   .animate-fade-in, .animate-slide-up { animation: none; }
   .flashcard-inner { transition: none; }
 }
+
+/* ── 플래시카드 타겟 표현 강조 (영어 단어 · 한국어 대응 표현 · 뜻) ── */
+@utility hl-term {
+  color: oklch(0.4 0.12 205);
+  font-weight: 700;
+  font-style: normal;
+  background: linear-gradient(transparent 62%, oklch(0.86 0.07 195 / 0.9) 62%);
+  border-radius: 2px;
+  padding: 0 1px;
+}

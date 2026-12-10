@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { useStore } from "@/lib/store";
 import { quizItems } from "@/lib/quiz";
+import { exampleHighlights, type Range } from "@/lib/highlight";
 import { FavButton, NoDataState, PageTitle, Segmented, TtsButton } from "@/components/fb";
 import type { ExamplePair, QuizScope } from "@/lib/quiz";
 import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
@@ -91,16 +92,19 @@ function Flashcard() {
               <div className="flashcard-face flashcard-back card-paper bg-teal-soft">
                 <div className="flex w-full flex-col items-center gap-2.5">
                   <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">한국어 뜻</span>
-                  <span className="text-xl font-semibold text-center">{card.meaning}</span>
-                  {examples.map((ex) => (
+                  <span className="hl-term text-xl text-center">{card.meaning}</span>
+                  {examples.map((ex) => {
+                    const h = exampleHighlights(ex, card.term, card.meaning, card.aliases);
+                    return (
                     <div key={ex.en} className="w-full max-w-md border-t border-border/50 pt-2.5 text-center">
                       <span className="mb-1 inline-block rounded-full border border-border/70 px-2 py-0.5 text-[10px] text-muted-foreground">
                         {ex.source === "교재" ? `교재 예문${ex.ref ? ` · ${ex.ref}` : ""}` : ex.source === "실습" ? "현장 실습 예문" : "나만의 예문"}
                       </span>
-                      <p className="text-sm text-foreground/80 italic line-clamp-3">{ex.en}</p>
-                      {ex.ko && <p className="mt-1 text-xs text-muted-foreground line-clamp-2">{ex.ko}</p>}
+                      <p className="text-sm text-foreground/80 italic line-clamp-3"><Marked text={ex.en} ranges={h.en} /></p>
+                      {ex.ko && <p className="mt-1 text-xs text-muted-foreground line-clamp-2"><Marked text={ex.ko} ranges={h.ko} /></p>}
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -139,4 +143,17 @@ function Flashcard() {
       )}
     </>
   );
+}
+
+// 강조 구간을 진한 색으로 표시
+function Marked({ text, ranges }: { text: string; ranges: Range[] }) {
+  const parts: React.ReactNode[] = [];
+  let i = 0;
+  ranges.forEach(([a, b], k) => {
+    if (a > i) parts.push(text.slice(i, a));
+    parts.push(<strong key={k} className="hl-term">{text.slice(a, b)}</strong>);
+    i = b;
+  });
+  if (i < text.length) parts.push(text.slice(i));
+  return <>{parts}</>;
 }

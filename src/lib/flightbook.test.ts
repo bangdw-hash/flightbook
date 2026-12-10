@@ -240,3 +240,24 @@ describe("practice coverage", () => {
       expect(practiceExamples(t).length, t).toBeGreaterThan(0);
   });
 });
+
+import { englishRanges, exampleHighlights, koreanRanges } from "./highlight";
+
+describe("example highlights", () => {
+  const cut = (s: string, r: [number, number][]) => r.map(([a, b]) => s.slice(a, b));
+  it("marks the English target including inflected forms", () => {
+    const en = "I am looking forward to installing all detail parts.";
+    expect(cut(en, englishRanges(en, "detail part"))).toEqual(["detail parts"]);
+    expect(cut("Scrapping is final.", englishRanges("Scrapping is final.", "scrap"))).toEqual(["Scrapping"]);
+  });
+  it("marks the Korean counterpart from the meaning, extending verbs to their ending", () => {
+    const ko = "나는 소재 규격과 열처리 상태를 점검할 예정이다.";
+    expect(cut(ko, koreanRanges(ko, "조사하다, 점검하다, 점검", "check").ranges)).toEqual(["점검할"]);
+    const ko2 = "나는 너무 무거워서 비행기 날개를 밟을 수 없다.";
+    expect(cut(ko2, koreanRanges(ko2, "밟다, 걷다", "step").ranges)).toEqual(["밟을"]);
+  });
+  it("uses the curated Korean target when the translation is free", () => {
+    const ex = { en: "I can’t believe that we finished that job on time.", ko: "나는 우리가 제 시간에 일을 끝냈다는 것을 믿을 수가 없다." };
+    expect(cut(ex.ko, exampleHighlights(ex, "on time", "정각에").ko)).toEqual(["제 시간에"]);
+  });
+});
