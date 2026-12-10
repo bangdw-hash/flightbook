@@ -8,7 +8,17 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { ArrowUpDown, LayoutDashboard, Plane } from "lucide-react";
+import {
+  ArrowUpDown,
+  BookMarked,
+  BookOpen,
+  ClipboardCheck,
+  Home,
+  Layers,
+  LayoutDashboard,
+  MessageSquare,
+  Plane,
+} from "lucide-react";
 import { startTracking } from "../lib/learning";
 
 import appCss from "../styles.css?url";
@@ -89,7 +99,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const NAV = [
+// PC 헤더용 텍스트 메뉴
+const NAV_PC = [
   { to: "/", label: "전체 목록" },
   { to: "/patterns", label: "현장 패턴영어" },
   { to: "/glossary", label: "현장 용어집" },
@@ -99,45 +110,67 @@ const NAV = [
   { to: "/dashboard", label: "대시보드" },
 ] as const;
 
+// 모바일 하단 탭바용 (아이콘 + 짧은 라벨)
+const NAV_MOBILE = [
+  { to: "/", label: "목록", icon: Home },
+  { to: "/patterns", label: "패턴", icon: MessageSquare },
+  { to: "/glossary", label: "용어집", icon: BookOpen },
+  { to: "/notes", label: "내용어집", icon: BookMarked },
+  { to: "/quiz", label: "테스트", icon: ClipboardCheck },
+  { to: "/flashcard", label: "카드", icon: Layers },
+  { to: "/dashboard", label: "대시보드", icon: LayoutDashboard },
+] as const;
+
 function Shell() {
   const { ready, saveError, saving } = useStore();
   useEffect(() => { startTracking(); }, []);
   return (
     <div className="min-h-screen">
-      <a href="#main" onClick={(event) => { event.preventDefault(); document.getElementById("main")?.focus(); }} className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 btn btn-primary">
+      <a
+        href="#main"
+        onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 btn btn-primary"
+      >
         본문으로 건너뛰기
       </a>
+
+      {/* ── 헤더 ── */}
       <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2">
-          <Link to="/" className="flex min-h-[44px] items-center gap-2 font-serif text-base font-bold sm:text-lg">
+          <Link to="/" className="flex min-h-[44px] items-center gap-2 font-serif font-bold">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink text-ink-foreground">
               <Plane className="h-4 w-4 -rotate-45" aria-hidden />
             </span>
-            <span>
-              항공기술영어 가이드북
+            {/* 모바일: 2줄, PC: 1줄 */}
+            <span className="text-sm leading-tight sm:text-lg sm:leading-normal">
+              항공기술영어<br className="sm:hidden" />
+              <span className="sm:hidden"> </span>가이드북
             </span>
           </Link>
           <div className="flex items-center gap-2">
-            <Link to="/dashboard" className="btn btn-outline shrink-0 text-sm" activeProps={{ className: "btn btn-teal shrink-0 text-sm" }}>
-              <LayoutDashboard className="h-4 w-4" aria-hidden />
-              <span className="sr-only sm:not-sr-only">대시보드</span>
-            </Link>
-            <Link to="/data" className="btn btn-outline shrink-0 text-sm" activeProps={{ className: "btn btn-teal shrink-0 text-sm" }}>
+            {/* 자료 관리는 항상 표시 */}
+            <Link
+              to="/data"
+              className="btn btn-outline shrink-0 text-sm"
+              activeProps={{ className: "btn btn-teal shrink-0 text-sm" }}
+            >
               <ArrowUpDown className="h-4 w-4" aria-hidden />
-              <span>자료 관리</span>
+              <span className="hidden sm:inline">자료 관리</span>
             </Link>
           </div>
         </div>
-        <nav aria-label="주요 메뉴" className="mx-auto max-w-5xl px-2">
-          <ul className="flex flex-wrap gap-x-0.5 gap-y-0 pb-1">
-            {NAV.map((n) => (
+
+        {/* PC 전용 텍스트 네비 */}
+        <nav aria-label="주요 메뉴" className="mx-auto hidden max-w-5xl px-2 sm:block">
+          <ul className="flex gap-x-0.5">
+            {NAV_PC.map((n) => (
               <li key={n.to}>
                 <Link
                   to={n.to}
                   activeOptions={{ exact: n.to === "/" }}
-                  className="flex min-h-[38px] items-center border-b-2 border-transparent px-2 text-xs font-semibold text-muted-foreground hover:text-foreground sm:min-h-[44px] sm:px-3 sm:text-sm"
+                  className="flex min-h-[44px] items-center border-b-2 border-transparent px-3 text-sm font-semibold text-muted-foreground hover:text-foreground"
                   activeProps={{
-                    className: "flex min-h-[38px] items-center border-b-2 !border-teal px-2 text-xs font-semibold !text-foreground sm:min-h-[44px] sm:px-3 sm:text-sm",
+                    className: "flex min-h-[44px] items-center border-b-2 !border-teal px-3 text-sm font-semibold !text-foreground",
                     "aria-current": "page",
                   }}
                 >
@@ -148,17 +181,24 @@ function Shell() {
           </ul>
         </nav>
       </header>
-      <div className="mx-auto max-w-5xl px-4 pt-3"><Account />{saving && <p role="status" className="text-sm">Supabase에 저장하는 중…</p>}</div>
+
+      <div className="mx-auto max-w-5xl px-4 pt-3">
+        <Account />
+        {saving && <p role="status" className="text-sm">Supabase에 저장하는 중…</p>}
+      </div>
       <InstallApp />
       {saveError && (
         <p role="alert" className="mx-auto mt-3 max-w-5xl rounded-lg bg-warn-soft px-4 py-2 text-sm text-warn">
           {saveError}
         </p>
       )}
-      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 pb-16 pt-6">
+
+      {/* 콘텐츠: 모바일 하단 탭바 높이(64px)만큼 pb 추가 */}
+      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 pb-20 pt-6 sm:pb-16">
         {ready ? <Outlet /> : <div className="h-64 animate-pulse rounded-xl bg-muted" aria-label="불러오는 중" />}
       </main>
-      <footer className="border-t border-border py-6 text-center text-xs text-muted-foreground">
+
+      <footer className="hidden border-t border-border py-6 text-center text-xs text-muted-foreground sm:block">
         <p>저자 <strong className="text-foreground">김형래 박사</strong> · 총괄개발자 <strong className="text-foreground">방시원</strong></p>
         <p className="mt-1">
           <Link to="/credits" className="underline underline-offset-2 hover:text-foreground transition-colors">
@@ -167,6 +207,35 @@ function Shell() {
           {" "}· 2026 아세아항공직업전문학교 KAI 항공기 기체제작실습 과정 AI 교육과정
         </p>
       </footer>
+
+      {/* ── 모바일 하단 탭바 ── */}
+      <nav
+        aria-label="모바일 메뉴"
+        className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-card/95 backdrop-blur sm:hidden"
+        style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      >
+        <ul className="flex justify-around">
+          {NAV_MOBILE.map((n) => {
+            const Icon = n.icon;
+            return (
+              <li key={n.to} className="flex-1">
+                <Link
+                  to={n.to}
+                  activeOptions={{ exact: n.to === "/" }}
+                  className="flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  activeProps={{
+                    className: "flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold text-teal",
+                    "aria-current": "page",
+                  }}
+                >
+                  <Icon className="h-5 w-5" aria-hidden />
+                  <span>{n.label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </div>
   );
 }

@@ -353,9 +353,10 @@ function useCertScale() {
   const [scale, setScale] = useState(1);
   useEffect(() => {
     const update = () => {
-      const pad = 32; // 모달 양쪽 패딩
-      const avail = Math.min(window.innerWidth - pad, 794);
-      setScale(avail / 794);
+      // overlay p-4 (16×2=32) + 인증서 wrapper padding (16×2=32) = 64px
+      const totalPad = 64;
+      const avail = Math.min(window.innerWidth - totalPad, 794);
+      setScale(Math.max(0.3, avail / 794));
     };
     update();
     window.addEventListener("resize", update);
@@ -394,21 +395,27 @@ function CertModal({ info, onClose }: { info: CertInfo; onClose: () => void }) {
   const handlePrint = useCallback(() => {
     const el = document.getElementById("cert-print-area");
     if (!el) return;
-    const w = window.open("", "_blank");
-    if (!w) return;
-    w.document.write(`
-      <html><head><title>인증서_${info.name}</title>
+    const iframe = document.createElement("iframe");
+    iframe.style.cssText = "position:fixed;top:-9999px;left:-9999px;width:794px;height:1123px;border:none;";
+    document.body.appendChild(iframe);
+    const doc = iframe.contentDocument || iframe.contentWindow?.document;
+    if (!doc) { document.body.removeChild(iframe); return; }
+    doc.open();
+    doc.write(`<!DOCTYPE html><html><head><title>인증서_${info.name}</title>
       <link rel="preconnect" href="https://fonts.googleapis.com"/>
       <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet"/>
       <style>
-        @page { size: A4; margin: 0; }
-        body { margin: 0; padding: 0; background: #fff; }
-        @media print { body { width: 210mm; height: 297mm; } }
+        @page { size: A4 portrait; margin: 0; }
+        body { margin: 0; padding: 0; }
+        img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       </style>
       </head><body>${el.outerHTML}</body></html>`);
-    w.document.close();
-    w.focus();
-    setTimeout(() => { w.print(); }, 800);
+    doc.close();
+    setTimeout(() => {
+      iframe.contentWindow?.focus();
+      iframe.contentWindow?.print();
+      setTimeout(() => { document.body.removeChild(iframe); }, 1500);
+    }, 1000);
   }, [info.name]);
 
   return (
@@ -416,7 +423,7 @@ function CertModal({ info, onClose }: { info: CertInfo; onClose: () => void }) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="relative max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl">
+      <div className="relative w-full max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl" style={{ maxWidth: `${794 + 32}px` }}>
         {/* 툴바 */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b bg-white px-4 py-2">
           <div className="flex gap-2">
