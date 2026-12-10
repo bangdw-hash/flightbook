@@ -131,7 +131,8 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
       }}>
         {nameChars.map((c, i) => <span key={i}>{c}</span>)}
       </div>
-      <div style={{ position: "absolute", left: 187, width: 418, top: 512, height: 3.5, background: INK }} />
+      {/* 인쇄 시 배경색이 빠지지 않도록 배경 대신 테두리로 그림 */}
+      <div style={{ position: "absolute", left: 187, width: 418, top: 512, height: 0, borderTop: `3.5px solid ${INK}` }} />
 
       {/* 본문 */}
       {isKo ? (
@@ -230,7 +231,7 @@ function CertModal({ info, onClose }: { info: CertInfo; onClose: () => void }) {
       <link rel="preconnect" href="https://fonts.googleapis.com"/>
       <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet"/>
       <style>@font-face{font-family:"ChosunGs";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGs.woff") format("woff")}</style>
-      <style>@page{size:A4 portrait;margin:0}body{margin:0;padding:0}img{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>
+      <style>@page{size:A4 portrait;margin:0}body{margin:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>
       </head><body>${el.outerHTML}</body></html>`);
     doc.close();
     setTimeout(() => {
