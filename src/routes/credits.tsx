@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Plane, Users, BookOpen, Code2, ChevronLeft, X, Download, Printer, Languages } from "lucide-react";
-import { useState, useRef, useCallback, useEffect } from "react";
+import { Plane, Users, BookOpen, Code2, ChevronLeft, X, Download, Printer } from "lucide-react";
+import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import html2canvas from "html2canvas";
 
 export const Route = createFileRoute("/credits")({
@@ -34,8 +34,9 @@ const GUNGSEO = '"ChosunGs", "Gungsuh", "궁서", "GungsuhChe", "궁서체", "Na
 const SEAL_SIZE = 113; // 3cm @ 96dpi
 
 // 샘플 상장(883×1249) 좌표를 A4(794×1123)로 환산한 중심 y값 기준 배치
-function Line({ y, size, children, style }: {
+function Line({ y, size, children, style, textRef }: {
   y: number; size: number; children: React.ReactNode; style?: React.CSSProperties;
+  textRef?: React.Ref<HTMLSpanElement>;
 }) {
   return (
     <div style={{
@@ -43,7 +44,7 @@ function Line({ y, size, children, style }: {
       textAlign: "center", fontSize: size, lineHeight: 1.2,
       whiteSpace: "nowrap", color: INK, ...style,
     }}>
-      {children}
+      <span ref={textRef}>{children}</span>
     </div>
   );
 }
@@ -51,6 +52,17 @@ function Line({ y, size, children, style }: {
 function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
   const isKo = lang === "ko";
   const nameChars = isKo ? info.name.split("") : [info.name];
+
+  // 과정 정보의 시작점을 본문 첫 줄("위 사람은 …")의 시작점과 일직선으로 맞춤
+  const firstLineRef = useRef<HTMLSpanElement>(null);
+  const [courseLeft, setCourseLeft] = useState(121);
+  useLayoutEffect(() => {
+    const measure = () => {
+      if (firstLineRef.current) setCourseLeft(firstLineRef.current.offsetLeft);
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+  }, [lang]);
 
   return (
     <div id="cert-print-area" style={{
@@ -104,14 +116,14 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
       {/* 본문 */}
       {isKo ? (
         <>
-          <Line y={573} size={23}>위 사람은 2026년 KAI 항공기기체제작실습과정 중</Line>
+          <Line y={573} size={23} textRef={firstLineRef}>위 사람은 2026년 KAI 항공기기체제작실습과정 중</Line>
           <Line y={613} size={23}>AI교육과정에서 항공기술영어 가이드북 개발에</Line>
           <Line y={654} size={23}>공동개발자로 참여하여 그 업적이 탁월하였기에</Line>
           <Line y={694} size={23}>이 인증서를 수여합니다.</Line>
         </>
       ) : (
         <>
-          <Line y={573} size={19}>This is to certify that the above-named person</Line>
+          <Line y={573} size={19} textRef={firstLineRef}>This is to certify that the above-named person</Line>
           <Line y={613} size={19}>participated as a Co-Developer of the Aviation Technical</Line>
           <Line y={654} size={19}>English Guidebook in the AI Program of the 2026 KAI Aircraft</Line>
           <Line y={694} size={19}>Airframe Manufacturing Practice Course with distinction.</Line>
@@ -119,7 +131,7 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
       )}
 
       {/* 과정 정보 */}
-      <div style={{ position: "absolute", left: 121, top: 744, fontSize: 18, lineHeight: "38px", whiteSpace: "nowrap" }}>
+      <div style={{ position: "absolute", left: courseLeft, top: 744, fontSize: 18, lineHeight: "38px", whiteSpace: "nowrap" }}>
         <div>□ {isKo ? "과정명: KAI 항공기기체제작실습과정 AI교육과정" : "Course: KAI Aircraft Airframe Manufacturing AI Program"}</div>
         <div>□ {isKo ? "교육기간: 2026.10.26.(월) ~ 12.18.(금)" : "Period: Oct. 26, 2026 ~ Dec. 18, 2026"}</div>
       </div>
@@ -137,9 +149,9 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
             onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             style={{
               position: "absolute", left: "50%", top: "50%",
-              width: SEAL_SIZE, height: SEAL_SIZE,
+              width: SEAL_SIZE, height: SEAL_SIZE, maxWidth: "none",
               transform: "translate(-50%,-50%)",
-              objectFit: "contain", mixBlendMode: "multiply",
+              objectFit: "contain", opacity: 0.92,
             }} />
         </span>
       </div>
@@ -211,25 +223,39 @@ function CertModal({ info, onClose }: { info: CertInfo; onClose: () => void }) {
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="relative w-full max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl"
         style={{ maxWidth: `${794 + 32}px` }}>
-        {/* 툴바 */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b bg-white px-4 py-2">
-          <div className="flex gap-2">
-            <button onClick={() => setLang("ko")} className={`btn text-sm ${lang === "ko" ? "btn-primary" : "btn-outline"}`}>
-              한국어
-            </button>
-            <button onClick={() => setLang("en")} className={`btn text-sm ${lang === "en" ? "btn-primary" : "btn-outline"}`}>
-              <Languages className="h-4 w-4" /> English
-            </button>
+        {/* 툴바: 모바일에서도 한 줄 유지 */}
+        <div className="sticky top-0 z-10 flex items-center gap-1.5 border-b bg-white px-2 py-2 whitespace-nowrap sm:gap-2 sm:px-3">
+          <div role="group" aria-label="언어 선택" className="flex shrink-0 rounded-lg bg-muted p-0.5">
+            {(["ko", "en"] as const).map((l) => (
+              <button
+                key={l}
+                onClick={() => setLang(l)}
+                aria-pressed={lang === l}
+                className={`rounded-md px-2 py-1.5 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
+                  lang === l ? "bg-ink text-ink-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {l === "ko" ? "한국어" : <><span className="sm:hidden">EN</span><span className="hidden sm:inline">English</span></>}
+              </button>
+            ))}
           </div>
-          <div className="flex gap-2">
-            <button onClick={handleDownload} disabled={downloading} className="btn btn-teal text-sm">
-              <Download className="h-4 w-4" />
-              {downloading ? "저장 중…" : "JPG 저장"}
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
+            <button
+              onClick={handleDownload}
+              disabled={downloading}
+              className="inline-flex items-center gap-1 rounded-lg bg-teal px-2 py-1.5 text-xs font-semibold text-white disabled:opacity-60 sm:px-3 sm:text-sm"
+            >
+              <Download className="h-4 w-4" aria-hidden />
+              {downloading ? "저장 중" : "JPG"}
             </button>
-            <button onClick={handlePrint} className="btn btn-outline text-sm">
-              <Printer className="h-4 w-4" /> 인쇄
+            <button
+              onClick={handlePrint}
+              className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1.5 text-xs font-semibold sm:px-3 sm:text-sm"
+            >
+              <Printer className="h-4 w-4" aria-hidden />
+              인쇄
             </button>
-            <button onClick={onClose} className="btn btn-ghost btn-icon">
+            <button onClick={onClose} aria-label="닫기" className="grid h-8 w-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted">
               <X className="h-5 w-5" />
             </button>
           </div>
