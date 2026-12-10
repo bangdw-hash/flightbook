@@ -128,16 +128,16 @@ function Shell() {
             </Link>
           </div>
         </div>
-        <nav aria-label="주요 메뉴" className="mx-auto max-w-5xl overflow-x-auto px-2">
-          <ul className="flex min-w-max gap-1 pb-1">
+        <nav aria-label="주요 메뉴" className="mx-auto max-w-5xl px-2">
+          <ul className="flex flex-wrap gap-x-0.5 gap-y-0 pb-1">
             {NAV.map((n) => (
               <li key={n.to}>
                 <Link
                   to={n.to}
                   activeOptions={{ exact: n.to === "/" }}
-                  className="flex min-h-[44px] items-center border-b-2 border-transparent px-3 text-sm font-semibold text-muted-foreground hover:text-foreground"
+                  className="flex min-h-[38px] items-center border-b-2 border-transparent px-2 text-xs font-semibold text-muted-foreground hover:text-foreground sm:min-h-[44px] sm:px-3 sm:text-sm"
                   activeProps={{
-                    className: "flex min-h-[44px] items-center border-b-2 !border-teal px-3 text-sm font-semibold !text-foreground",
+                    className: "flex min-h-[38px] items-center border-b-2 !border-teal px-2 text-xs font-semibold !text-foreground sm:min-h-[44px] sm:px-3 sm:text-sm",
                     "aria-current": "page",
                   }}
                 >

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plane, Users, BookOpen, Code2, ChevronLeft, X, Download, Printer, Languages } from "lucide-react";
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import html2canvas from "html2canvas";
 
 export const Route = createFileRoute("/credits")({
@@ -349,10 +349,26 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
   );
 }
 
+function useCertScale() {
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const update = () => {
+      const pad = 32; // 모달 양쪽 패딩
+      const avail = Math.min(window.innerWidth - pad, 794);
+      setScale(avail / 794);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return scale;
+}
+
 function CertModal({ info, onClose }: { info: CertInfo; onClose: () => void }) {
   const [lang, setLang] = useState<Lang>("ko");
   const [downloading, setDownloading] = useState(false);
   const certRef = useRef<HTMLDivElement>(null);
+  const scale = useCertScale();
 
   const handleDownload = useCallback(async () => {
     const el = document.getElementById("cert-print-area");
@@ -436,9 +452,27 @@ function CertModal({ info, onClose }: { info: CertInfo; onClose: () => void }) {
             </button>
           </div>
         </div>
-        {/* 인증서 — 스크롤 가능하게 패딩 */}
-        <div ref={certRef} className="p-6">
-          <Certificate info={info} lang={lang} />
+        {/* 인증서 — 모바일 scale down */}
+        <div
+          ref={certRef}
+          style={{
+            padding: "16px",
+            width: 794 * scale + 32,
+            height: 1123 * scale + 32,
+            overflow: "hidden",
+            flexShrink: 0,
+          }}
+        >
+          <div
+            style={{
+              transform: `scale(${scale})`,
+              transformOrigin: "top left",
+              width: 794,
+              height: 1123,
+            }}
+          >
+            <Certificate info={info} lang={lang} />
+          </div>
         </div>
       </div>
     </div>
