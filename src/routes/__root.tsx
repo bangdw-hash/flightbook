@@ -162,7 +162,7 @@ function Shell() {
         <p>저자 <strong className="text-foreground">김형래 박사</strong> · 총괄개발자 <strong className="text-foreground">방시원</strong></p>
         <p className="mt-1">
           <Link to="/credits" className="underline underline-offset-2 hover:text-foreground transition-colors">
-            공동개발자 48명
+            공동개발자 49명
           </Link>
           {" "}· 2026 아세아항공직업전문학교 KAI 항공기 기체제작실습 과정 AI 교육과정
         </p>
