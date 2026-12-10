@@ -29,302 +29,119 @@ function todayStr(lang: Lang) {
   return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
 }
 
-const GOLD = "#b8860b";
-const GOLD_LIGHT = "#c9a84c";
-const GOLD_BRIGHT = "#f0d060";
-const NAVY = "#0f1f56";
-const RED_SEAL = "rgba(180,40,60,0.88)";
-const GUNSEOCHE = '"Nanum Myeongjo", "BatangChe", "Batang", "Noto Serif KR", serif';
-const CINZEL = '"Cinzel", "Times New Roman", serif';
+const INK = "#111111";
+const GUNGSEO = '"ChosunGs", "Gungsuh", "궁서", "GungsuhChe", "궁서체", "Nanum Myeongjo", serif';
+const SEAL_SIZE = 113; // 3cm @ 96dpi
 
-const dividerStyle: React.CSSProperties = {
-  width: "100%", height: 2,
-  background: `linear-gradient(90deg,transparent 0%,${GOLD} 15%,${GOLD_BRIGHT} 50%,${GOLD} 85%,transparent 100%)`,
-  margin: "6px 0",
-};
-const dividerThinStyle: React.CSSProperties = {
-  width: "100%", height: 1,
-  background: `linear-gradient(90deg,transparent 0%,${GOLD_LIGHT} 20%,${GOLD_BRIGHT} 50%,${GOLD_LIGHT} 80%,transparent 100%)`,
-  margin: "2px 0",
-};
-
-function CertBorderSVG() {
-  const petals = [0,45,90,135,180,225,270,315];
-  function Flower({ cx, cy }: { cx: number; cy: number }) {
-    return (
-      <g>
-        <circle cx={cx} cy={cy} r={10} fill={GOLD} opacity={0.9} />
-        <circle cx={cx} cy={cy} r={5.5} fill={GOLD_BRIGHT} />
-        <circle cx={cx} cy={cy} r={2.5} fill={GOLD} />
-        {petals.map((a) => {
-          const rad = (a * Math.PI) / 180;
-          const px = cx + Math.sin(rad) * 8;
-          const py = cy - Math.cos(rad) * 8;
-          return (
-            <ellipse key={a} cx={px} cy={py} rx={2.8} ry={5.5} fill={GOLD_LIGHT}
-              transform={`rotate(${a} ${px} ${py})`} />
-          );
-        })}
-      </g>
-    );
-  }
+// 샘플 상장(883×1249) 좌표를 A4(794×1123)로 환산한 중심 y값 기준 배치
+function Line({ y, size, children, style }: {
+  y: number; size: number; children: React.ReactNode; style?: React.CSSProperties;
+}) {
   return (
-    <svg viewBox="0 0 794 1123" xmlns="http://www.w3.org/2000/svg"
-      style={{ position: "absolute", inset: 0, width: 794, height: 1123, pointerEvents: "none" }}>
-      <defs>
-        <pattern id="florPat" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
-          <circle cx="14" cy="14" r="3.2" fill={GOLD} />
-          <ellipse cx="14" cy="8"  rx="2.4" ry="5"   fill={GOLD_LIGHT} />
-          <ellipse cx="14" cy="20" rx="2.4" ry="5"   fill={GOLD_LIGHT} />
-          <ellipse cx="8"  cy="14" rx="5"   ry="2.4" fill={GOLD_LIGHT} />
-          <ellipse cx="20" cy="14" rx="5"   ry="2.4" fill={GOLD_LIGHT} />
-          <ellipse cx="9.5"  cy="9.5"  rx="1.8" ry="4" fill={GOLD} transform="rotate(45  9.5  9.5)" />
-          <ellipse cx="18.5" cy="9.5"  rx="1.8" ry="4" fill={GOLD} transform="rotate(-45 18.5  9.5)" />
-          <ellipse cx="9.5"  cy="18.5" rx="1.8" ry="4" fill={GOLD} transform="rotate(-45  9.5 18.5)" />
-          <ellipse cx="18.5" cy="18.5" rx="1.8" ry="4" fill={GOLD} transform="rotate(45  18.5 18.5)" />
-        </pattern>
-        <pattern id="chainPat" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-          <rect x="2" y="2" width="12" height="12" fill="none" stroke={GOLD} strokeWidth="1.2" rx="2" />
-          <circle cx="8" cy="8" r="2" fill={GOLD_LIGHT} />
-        </pattern>
-        <mask id="borderMask">
-          <rect x="6"  y="6"  width="782" height="1111" fill="white" />
-          <rect x="34" y="34" width="726" height="1055" fill="black" />
-        </mask>
-        <mask id="outerMask">
-          <rect x="6"  y="6"  width="782" height="1111" fill="white" />
-          <rect x="14" y="14" width="766" height="1095" fill="black" />
-        </mask>
-      </defs>
-
-      {/* 외곽 체인 띠 */}
-      <rect x="0" y="0" width="794" height="1123" fill="url(#chainPat)" mask="url(#outerMask)" opacity="0.75" />
-      {/* 꽃 패턴 메인 테두리 */}
-      <rect x="0" y="0" width="794" height="1123" fill="url(#florPat)" mask="url(#borderMask)" opacity="0.85" />
-
-      {/* 테두리 선 */}
-      <rect x="6"  y="6"  width="782" height="1111" fill="none" stroke={GOLD}       strokeWidth="2.5" />
-      <rect x="34" y="34" width="726" height="1055" fill="none" stroke={GOLD}       strokeWidth="2" />
-      <rect x="40" y="40" width="714" height="1043" fill="none" stroke={GOLD_LIGHT} strokeWidth="0.8" />
-
-      {/* 모서리 꽃 (4개) */}
-      <Flower cx={34} cy={34} />
-      <Flower cx={760} cy={34} />
-      <Flower cx={34} cy={1089} />
-      <Flower cx={760} cy={1089} />
-    </svg>
+    <div style={{
+      position: "absolute", left: 0, right: 0, top: y - size * 0.6,
+      textAlign: "center", fontSize: size, lineHeight: 1.2,
+      whiteSpace: "nowrap", color: INK, ...style,
+    }}>
+      {children}
+    </div>
   );
 }
 
 function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
   const isKo = lang === "ko";
-  const SEAL_SIZE = 113; // 3cm @ 96dpi
+  const nameChars = isKo ? info.name.split("") : [info.name];
 
   return (
     <div id="cert-print-area" style={{
-      width: 794, height: 1123,
-      background: "#fff",
+      width: 794, height: 1123, background: "#fff",
       position: "relative", overflow: "hidden",
-      display: "flex", flexDirection: "column",
-      boxSizing: "border-box",
-      fontFamily: GUNSEOCHE,
+      fontFamily: GUNGSEO, color: INK,
     }}>
-      {/* 배경 그라디언트 */}
+      {/* 테두리 문양 (샘플 원본) + 상단 로고 */}
+      <img src="/flightbook/cert-frame.webp" alt="" crossOrigin="anonymous" style={{
+        position: "absolute", inset: 0, width: 794, height: 1123,
+      }} />
+
+      {/* 상단 로고 (고해상도) */}
+      <img src="/flightbook/cert-logo.webp" alt="아세아항공직업전문학교" crossOrigin="anonymous" style={{
+        position: "absolute", left: 335, top: 74, width: 126, height: 126, objectFit: "contain",
+      }} />
+
+      {/* 배경 워터마크 (13%) */}
+      <img src="/flightbook/cert-logo.webp" alt="" crossOrigin="anonymous" style={{
+        position: "absolute", left: 396 - 270, top: 640 - 270,
+        width: 540, height: 540, objectFit: "contain", opacity: 0.13,
+      }} />
+
+      {/* 발급번호 / 발급일 */}
+      <div style={{ position: "absolute", left: 126, top: 228, fontSize: 14 }}>
+        {isKo ? "발급번호" : "No."}: {info.serial}
+      </div>
+      <div style={{ position: "absolute", right: 124, top: 228, fontSize: 14 }}>
+        {isKo ? "발급일" : "Date"}: {todayStr(lang)}
+      </div>
+
+      {/* 제목 */}
+      <Line y={324} size={isKo ? 56 : 38} style={{ letterSpacing: isKo ? "0.06em" : "0.02em" }}>
+        {isKo ? "공동개발자 인증서" : "Certificate of Co-Developer"}
+      </Line>
+      <Line y={389} size={16} style={{ letterSpacing: "0.12em" }}>
+        {isKo ? "CERTIFICATE OF CO-DEVELOPER" : "공동개발자 인증서"}
+      </Line>
+
+      {/* 성명 + 밑줄 */}
       <div style={{
-        position: "absolute", inset: 0,
-        background: "linear-gradient(160deg,rgba(10,30,80,.04) 0%,transparent 50%),linear-gradient(0deg,rgba(10,30,80,.03) 0%,transparent 50%)",
-        pointerEvents: "none",
-      }} />
-
-      {/* 배경 워터마크 로고 — 13% */}
-      <img src="/flightbook/asea-logo.webp" alt="" crossOrigin="anonymous" style={{
-        position: "absolute", top: "50%", left: "50%",
-        transform: "translate(-50%,-50%)",
-        width: 480, height: 480,
-        opacity: 0.13,
-        filter: "blur(0.5px) grayscale(100%)",
-        objectFit: "contain", pointerEvents: "none",
-      }} />
-
-      {/* 금색 꽃 테두리 */}
-      <CertBorderSVG />
+        position: "absolute", left: 187, width: 418, top: 469 - 34, height: 68,
+        display: "flex", alignItems: "center",
+        justifyContent: nameChars.length > 1 ? "space-evenly" : "center",
+        fontSize: isKo ? 54 : 44,
+      }}>
+        {nameChars.map((c, i) => <span key={i}>{c}</span>)}
+      </div>
+      <div style={{ position: "absolute", left: 187, width: 418, top: 512, height: 3.5, background: INK }} />
 
       {/* 본문 */}
+      {isKo ? (
+        <>
+          <Line y={573} size={23}>위 사람은 2026년 KAI 항공기기체제작실습과정 중</Line>
+          <Line y={613} size={23}>AI교육과정에서 항공기술영어 가이드북 개발에</Line>
+          <Line y={654} size={23}>공동개발자로 참여하여 그 업적이 탁월하였기에</Line>
+          <Line y={694} size={23}>이 인증서를 수여합니다.</Line>
+        </>
+      ) : (
+        <>
+          <Line y={573} size={19}>This is to certify that the above-named person</Line>
+          <Line y={613} size={19}>participated as a Co-Developer of the Aviation Technical</Line>
+          <Line y={654} size={19}>English Guidebook in the AI Program of the 2026 KAI Aircraft</Line>
+          <Line y={694} size={19}>Airframe Manufacturing Practice Course with distinction.</Line>
+        </>
+      )}
+
+      {/* 과정 정보 */}
+      <div style={{ position: "absolute", left: 121, top: 744, fontSize: 18, lineHeight: "38px", whiteSpace: "nowrap" }}>
+        <div>□ {isKo ? "과정명: KAI 항공기기체제작실습과정 AI교육과정" : "Course: KAI Aircraft Airframe Manufacturing AI Program"}</div>
+        <div>□ {isKo ? "교육기간: 2026.10.26.(월) ~ 12.18.(금)" : "Period: Oct. 26, 2026 ~ Dec. 18, 2026"}</div>
+      </div>
+
+      {/* 학교장 + 직인 (3cm×3cm, (인) 위에 날인) */}
       <div style={{
-        position: "relative", zIndex: 2,
-        display: "flex", flexDirection: "column", alignItems: "center",
-        padding: "54px 72px 44px", height: "100%", boxSizing: "border-box",
+        position: "absolute", left: 0, right: 0, top: 899 - 18,
+        display: "flex", justifyContent: "center", alignItems: "center",
+        fontSize: isKo ? 28 : 22, letterSpacing: isKo ? "0.04em" : 0, whiteSpace: "nowrap",
       }}>
-
-        {/* 로고 */}
-        <img src="/flightbook/asea-logo.webp" alt="아세아항공직업전문학교 로고" crossOrigin="anonymous"
-          style={{ height: 80, objectFit: "contain", marginBottom: 10 }} />
-
-        {/* 발급번호 / 발급일 */}
-        <div style={{
-          width: "100%", display: "flex", justifyContent: "space-between",
-          fontSize: 13, color: "#555", fontFamily: GUNSEOCHE, letterSpacing: "0.08em",
-          marginBottom: 14, paddingLeft: 4, paddingRight: 4,
-        }}>
-          <span>발급번호: {info.serial}</span>
-          <span>발급일: {todayStr(lang)}</span>
-        </div>
-
-        <div style={dividerStyle} />
-        <div style={dividerThinStyle} />
-
-        {/* 제목 */}
-        <div style={{ textAlign: "center", padding: "16px 0 10px", width: "100%" }}>
-          <span style={{
-            fontFamily: GUNSEOCHE,
-            fontSize: isKo ? 48 : 30,
-            fontWeight: isKo ? 800 : 700,
-            letterSpacing: isKo ? "0.4em" : "0.1em",
-            color: NAVY,
-            display: "block", lineHeight: 1.1,
-          }}>
-            {isKo ? "공동개발자 인증서" : "Certificate of Co-Developer"}
-          </span>
-          {isKo && (
-            <span style={{
-              fontFamily: CINZEL, fontSize: 15, fontWeight: 400,
-              letterSpacing: "0.14em", color: "#3a5090",
-              marginTop: 8, display: "block",
-            }}>
-              CERTIFICATE OF CO-DEVELOPER
-            </span>
-          )}
-        </div>
-
-        <div style={dividerThinStyle} />
-        <div style={dividerStyle} />
-
-        {/* 성명 */}
-        <div style={{ textAlign: "center", padding: "20px 0 14px", width: "100%" }}>
-          <div style={{
-            fontFamily: GUNSEOCHE,
-            fontSize: isKo ? 54 : 42,
-            fontWeight: 800,
-            letterSpacing: isKo ? "0.5em" : "0.2em",
-            color: NAVY,
-            display: "inline-block",
-            paddingBottom: 10,
-            borderBottom: `2.5px solid ${GOLD}`,
-            minWidth: 240,
-          }}>
-            {isKo ? info.name.split("").join("  ") : info.name}
-          </div>
-        </div>
-
-        <div style={dividerStyle} />
-
-        {/* 본문 */}
-        <div style={{
-          fontFamily: GUNSEOCHE,
-          fontSize: isKo ? 19 : 16,
-          fontWeight: 400, lineHeight: 2.2,
-          textAlign: "center", color: "#1a1a3a",
-          padding: "16px 0 12px", width: "100%",
-        }}>
-          {isKo ? (
-            <>
-              위 사람은 <strong style={{ fontWeight: 700 }}>2026년 KAI 항공기기체제작실습과정</strong> 중<br />
-              <strong style={{ fontWeight: 700 }}>AI교육과정</strong>에서 항공기술영어 가이드북 개발에<br />
-              공동개발자로 참여하여 그 업적이 탁월하였기에<br />
-              이 인증서를 수여합니다.
-            </>
-          ) : (
-            <>
-              This certificate is awarded to the above-named individual<br />
-              for outstanding contribution as a <strong style={{ fontWeight: 700 }}>Co-Developer</strong><br />
-              of the <strong style={{ fontWeight: 700 }}>Aviation Technical English Guidebook</strong><br />
-              in the <strong style={{ fontWeight: 700 }}>AI Education Program</strong><br />
-              of the 2026 KAI Aircraft Airframe Manufacturing Practice Course.
-            </>
-          )}
-        </div>
-
-        {/* 과정 정보 — 체크박스 스타일 */}
-        <div style={{
-          width: "100%",
-          border: `1px solid rgba(184,134,11,.35)`,
-          background: "linear-gradient(135deg,rgba(184,134,11,.03),rgba(26,48,112,.03))",
-          borderRadius: 3, padding: "14px 28px",
-          margin: "6px 0 10px", boxSizing: "border-box",
-        }}>
-          {isKo ? (
-            <>
-              <div style={{ fontFamily: GUNSEOCHE, fontSize: 15, color: "#1a1a3a", lineHeight: 2.0 }}>
-                □&nbsp;&nbsp;과 정 명 : KAI 항공기기체제작실습과정 AI교육과정
-              </div>
-              <div style={{ fontFamily: GUNSEOCHE, fontSize: 15, color: "#1a1a3a", lineHeight: 2.0 }}>
-                □&nbsp;&nbsp;교 육 기 간 : 2026.10.26.(월) ~ 12.18.(금)
-              </div>
-            </>
-          ) : (
-            <>
-              <div style={{ fontFamily: GUNSEOCHE, fontSize: 14, color: "#1a1a3a", lineHeight: 2.0 }}>
-                □&nbsp;&nbsp;Program: KAI Aircraft Airframe Manufacturing AI Program
-              </div>
-              <div style={{ fontFamily: GUNSEOCHE, fontSize: 14, color: "#1a1a3a", lineHeight: 2.0 }}>
-                □&nbsp;&nbsp;Period: Oct. 26 – Dec. 18, 2026
-              </div>
-            </>
-          )}
-        </div>
-
-        <div style={dividerStyle} />
-
-        {/* 하단: 학교장 + 직인 */}
-        <div style={{
-          marginTop: "auto", paddingTop: 18,
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 24,
-        }}>
-          <div style={{ textAlign: "center" }}>
-            <div style={{
-              fontFamily: GUNSEOCHE, fontSize: isKo ? 20 : 16, fontWeight: 700,
-              letterSpacing: "0.22em", color: NAVY, marginBottom: 4,
-            }}>
-              {isKo ? "아세아항공직업전문학교장" : "President, ASEA College"}
-            </div>
-            {isKo && (
-              <div style={{
-                fontFamily: CINZEL, fontSize: 11, fontWeight: 400,
-                letterSpacing: "0.1em", color: "#3a5090", marginBottom: 2,
-              }}>
-                President, ASEA College of Aviation Technology
-              </div>
-            )}
-          </div>
-
-          {/* 직인 (3cm×3cm = 113px @ 96dpi) */}
-          <div style={{ position: "relative", width: SEAL_SIZE, height: SEAL_SIZE, flexShrink: 0 }}>
-            <img
-              src="/flightbook/seal.png"
-              alt="직인"
-              crossOrigin="anonymous"
-              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-              style={{
-                position: "absolute", inset: 0,
-                width: SEAL_SIZE, height: SEAL_SIZE,
-                objectFit: "contain",
-                mixBlendMode: "multiply",
-              }}
-            />
-            {/* fallback */}
-            <div style={{
+        <span>{isKo ? "아세아항공직업전문학교장" : "President, ASEA College of Aviation"}</span>
+        <span style={{ position: "relative", marginLeft: 28 }}>
+          (인)
+          <img src="/flightbook/seal.png" alt="" crossOrigin="anonymous"
+            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+            style={{
+              position: "absolute", left: "50%", top: "50%",
               width: SEAL_SIZE, height: SEAL_SIZE,
-              border: `1.5px dashed ${RED_SEAL}`,
-              borderRadius: 4, display: "flex",
-              alignItems: "center", justifyContent: "center",
-              fontFamily: GUNSEOCHE, fontSize: 16,
-              color: RED_SEAL, letterSpacing: "0.15em",
-            }}>
-              （인）
-            </div>
-          </div>
-        </div>
-
+              transform: "translate(-50%,-50%)",
+              objectFit: "contain", mixBlendMode: "multiply",
+            }} />
+        </span>
       </div>
     </div>
   );
@@ -377,7 +194,8 @@ function CertModal({ info, onClose }: { info: CertInfo; onClose: () => void }) {
     doc.open();
     doc.write(`<!DOCTYPE html><html><head><title>인증서_${info.name}</title>
       <link rel="preconnect" href="https://fonts.googleapis.com"/>
-      <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet"/>
+      <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet"/>
+      <style>@font-face{font-family:"ChosunGs";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGs.woff") format("woff")}</style>
       <style>@page{size:A4 portrait;margin:0}body{margin:0;padding:0}img{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>
       </head><body>${el.outerHTML}</body></html>`);
     doc.close();
