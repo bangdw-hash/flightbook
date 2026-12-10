@@ -182,13 +182,16 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
   );
 }
 
+const TOOLBAR_H = 52;
+
 function useCertScale() {
   const [scale, setScale] = useState(1);
   useEffect(() => {
+    // 화면 여백(p-4 ×2) + 인증서 여백(16px ×2), 세로는 툴바 높이까지 빼고 가로·세로 중 작은 쪽에 맞춤
     const update = () => {
-      const totalPad = 64;
-      const avail = Math.min(window.innerWidth - totalPad, 794);
-      setScale(Math.max(0.3, avail / 794));
+      const availW = window.innerWidth - 32 - 32;
+      const availH = window.innerHeight - 32 - TOOLBAR_H - 32;
+      setScale(Math.max(0.2, Math.min(1, availW / 794, availH / 1123)));
     };
     update();
     window.addEventListener("resize", update);
@@ -244,10 +247,10 @@ function CertModal({ info, onClose }: { info: CertInfo; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="relative w-full max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl"
-        style={{ maxWidth: `${794 + 32}px` }}>
+      <div className="relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        style={{ width: Math.max(794 * scale + 32, Math.min(window.innerWidth - 32, 340)) }}>
         {/* 툴바: 모바일에서도 한 줄 유지 */}
-        <div className="sticky top-0 z-10 flex items-center gap-1.5 border-b bg-white px-2 py-2 whitespace-nowrap sm:gap-2 sm:px-3">
+        <div className="flex items-center gap-1.5 border-b bg-white px-2 py-2 whitespace-nowrap sm:gap-2 sm:px-3" style={{ height: TOOLBAR_H }}>
           <div role="group" aria-label="언어 선택" className="flex shrink-0 rounded-lg bg-muted p-0.5">
             {(["ko", "en"] as const).map((l) => (
               <button
@@ -288,7 +291,7 @@ function CertModal({ info, onClose }: { info: CertInfo; onClose: () => void }) {
           padding: "16px",
           width: 794 * scale + 32,
           height: 1123 * scale + 32,
-          overflow: "hidden", flexShrink: 0,
+          overflow: "hidden", flexShrink: 0, alignSelf: "center",
         }}>
           <div style={{ transform: `scale(${scale})`, transformOrigin: "top left", width: 794, height: 1123 }}>
             <Certificate info={info} lang={lang} />
