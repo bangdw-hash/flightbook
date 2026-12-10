@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { buildImport, canonicalTerm, decodeTxt, parseGlossary, parsePatterns, splitWord } from "./parser";
 import { csvCell, examplesCsv, parseExportJson, termsCsv, toJson } from "./export";
-import { buildQuiz, isCorrect, makeBlank, quizItems } from "./quiz";
+import { buildQuiz, examplesFor, isCorrect, makeBlank, mentionsTerm, quizItems } from "./quiz";
 import { demoDataset, demoNotes } from "./demo";
+import type { Dataset } from "./types";
 
 const FIXTURE = `Pattern 012
 Make sure the ~ is secured.
@@ -154,5 +155,36 @@ describe("quiz", () => {
     const q = { type: "short" as const, prompt: "", answer: "Torque Wrench", accepted: ["Torque Wrench"], ref: "" };
     expect(isCorrect(q, "  torque   WRENCH ")).toBe(true);
     expect(isCorrect(q, "torque")).toBe(false);
+  });
+});
+
+describe("flashcard examples", () => {
+  it("matches a term only when the sentence really uses it", () => {
+    expect(mentionsTerm("Check the detail part before assembly.", "Detail Part")).toBe(true);
+    expect(mentionsTerm("Install the detail parts first.", "Detail Part")).toBe(true);
+    expect(mentionsTerm("I am looking forward to getting this job finished.", "Detail Part")).toBe(false);
+    expect(mentionsTerm("Use a self-locking nut.", "Self Locking Nut")).toBe(true);
+    expect(mentionsTerm("The rivets are sealed.", "Seal (실)")).toBe(true);
+    expect(mentionsTerm("Sealant was applied.", "Seal")).toBe(false);
+  });
+
+  it("pulls only examples containing the term, own pattern first", () => {
+    const ds = {
+      origin: "demo", label: "t", terms: [],
+      patterns: [
+        { id: "1", title: "", meaning: "", usage: [], words: [], examples: [
+          { num: "1", en: "I am looking forward to getting this job finished.", ko: "" },
+          { num: "2", en: "This detail part comes from another pattern.", ko: "" },
+        ] },
+        { id: "2", title: "", meaning: "", usage: [], words: [], examples: [
+          { num: "1", en: "Inspect the detail part for burrs.", ko: "" },
+        ] },
+      ],
+    } as Dataset;
+    expect(examplesFor(ds, "Detail Part", [], ["2"])).toEqual([
+      "Inspect the detail part for burrs.",
+      "This detail part comes from another pattern.",
+    ]);
+    expect(examplesFor(ds, "Torque Wrench", [], ["1"])).toEqual([]);
   });
 });

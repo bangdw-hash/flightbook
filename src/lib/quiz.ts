@@ -61,7 +61,7 @@ export function quizItems(ds: Dataset | null, notes: Note[], scope: QuizScope, f
           term: w.en,
           aliases: t?.aliases ?? [],
           meaning: w.ko,
-          sentences: ds.patterns.filter((pp) => t?.patternIds.includes(pp.id) || pp.id === p.id).flatMap((pp) => pp.examples.map((e) => e.en)),
+          sentences: examplesFor(ds, w.en, t?.aliases ?? [], [p.id, ...(t?.patternIds ?? [])]),
           ref: `Pattern ${p.id}`,
           id: t?.id,
         });
@@ -83,6 +83,24 @@ export function quizItems(ds: Dataset | null, notes: Note[], scope: QuizScope, f
 
 function escapeRe(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// 괄호 설명을 뺀 영어 표제어 기준, 대소문자·띄어쓰기/하이픈·복수형·과거형·진행형 차이를 허용해 예문에 실제로 쓰였는지 판단
+export function mentionsTerm(sentence: string, term: string, aliases: string[] = []): boolean {
+  return [term, ...aliases].some((raw) => {
+    const base = raw.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    if (base.length < 2 || !/[A-Za-z]/.test(base)) return false;
+    const body = base.split(/[\s-]+/).map(escapeRe).join("[\\s-]+");
+    return new RegExp(`(^|[^A-Za-z])${body}(s|es|d|ed|ing)?(?![A-Za-z])`, "i").test(sentence);
+  });
+}
+
+// 교재 전체 예문 중 표제어가 들어간 예문만, 해당 패턴 단원의 예문을 앞에 두어 반환
+export function examplesFor(ds: Dataset, term: string, aliases: string[], preferredPatternIds: string[]): string[] {
+  const rank = (id: string) => (preferredPatternIds.includes(id) ? 0 : 1);
+  const ordered = [...ds.patterns].sort((a, b) => rank(a.id) - rank(b.id));
+  const hits = ordered.flatMap((pp) => pp.examples.map((e) => e.en)).filter((en) => mentionsTerm(en, term, aliases));
+  return [...new Set(hits)];
 }
 
 export function makeBlank(sentence: string, term: string): string | null {

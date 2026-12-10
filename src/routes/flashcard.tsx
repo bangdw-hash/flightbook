@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { useStore } from "@/lib/store";
-import { quizItems } from "@/lib/quiz";
+import { mentionsTerm, quizItems } from "@/lib/quiz";
 import { FavButton, NoDataState, PageTitle, Segmented, TtsButton } from "@/components/fb";
 import type { QuizScope } from "@/lib/quiz";
 import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
@@ -29,6 +29,7 @@ function Flashcard() {
 
   const card = items[idx];
   const isFav = card?.id ? favorites.termIds.includes(card.id) : false;
+  const example = card?.sentences.find((s) => mentionsTerm(s, card.term, card.aliases));
 
   function go(dir: 1 | -1) {
     setFlipped(false);
@@ -91,8 +92,8 @@ function Flashcard() {
                 <div className="flex flex-col items-center gap-3">
                   <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">한국어 뜻</span>
                   <span className="text-xl font-semibold text-center">{card.meaning}</span>
-                  {card.sentences[0] && (
-                    <p className="mt-2 text-sm text-center text-muted-foreground italic line-clamp-2">{card.sentences[0]}</p>
+                  {example && (
+                    <p className="mt-2 text-sm text-center text-muted-foreground italic line-clamp-3">{example}</p>
                   )}
                 </div>
               </div>
