@@ -15,6 +15,7 @@ import { Route as NotesRouteImport } from './routes/notes'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FlashcardRouteImport } from './routes/flashcard'
+import { Route as CreditsRouteImport } from './routes/credits'
 import { Route as GlossaryIndexRouteImport } from './routes/glossary.index'
 import { Route as GlossaryIdRouteImport } from './routes/glossary.$id'
 import { Route as PatternsIndexRouteImport } from './routes/patterns.index'
@@ -50,6 +51,11 @@ const FlashcardRoute = FlashcardRouteImport.update({
   path: '/flashcard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CreditsRoute = CreditsRouteImport.update({
+  id: '/credits',
+  path: '/credits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GlossaryIndexRoute = GlossaryIndexRouteImport.update({
   id: '/glossary/',
   path: '/glossary/',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/quiz': typeof QuizRoute
   '/dashboard': typeof DashboardRoute
   '/flashcard': typeof FlashcardRoute
+  '/credits': typeof CreditsRoute
   '/glossary/$id': typeof GlossaryIdRoute
   '/patterns/$id': typeof PatternsIdRoute
   '/glossary/': typeof GlossaryIndexRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/quiz': typeof QuizRoute
   '/dashboard': typeof DashboardRoute
   '/flashcard': typeof FlashcardRoute
+  '/credits': typeof CreditsRoute
   '/glossary/$id': typeof GlossaryIdRoute
   '/patterns/$id': typeof PatternsIdRoute
   '/glossary': typeof GlossaryIndexRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/quiz': typeof QuizRoute
   '/dashboard': typeof DashboardRoute
   '/flashcard': typeof FlashcardRoute
+  '/credits': typeof CreditsRoute
   '/glossary/$id': typeof GlossaryIdRoute
   '/patterns/$id': typeof PatternsIdRoute
   '/glossary/': typeof GlossaryIndexRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/dashboard'
     | '/flashcard'
+    | '/credits'
     | '/glossary/$id'
     | '/patterns/$id'
     | '/glossary/'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/dashboard'
     | '/flashcard'
+    | '/credits'
     | '/glossary/$id'
     | '/patterns/$id'
     | '/glossary'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/dashboard'
     | '/flashcard'
+    | '/credits'
     | '/glossary/$id'
     | '/patterns/$id'
     | '/glossary/'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   QuizRoute: typeof QuizRoute
   DashboardRoute: typeof DashboardRoute
   FlashcardRoute: typeof FlashcardRoute
+  CreditsRoute: typeof CreditsRoute
   GlossaryIdRoute: typeof GlossaryIdRoute
   PatternsIdRoute: typeof PatternsIdRoute
   GlossaryIndexRoute: typeof GlossaryIndexRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FlashcardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/credits': {
+      id: '/credits'
+      path: '/credits'
+      fullPath: '/credits'
+      preLoaderRoute: typeof CreditsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/glossary/': {
       id: '/glossary/'
       path: '/glossary'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuizRoute: QuizRoute,
   DashboardRoute: DashboardRoute,
   FlashcardRoute: FlashcardRoute,
+  CreditsRoute: CreditsRoute,
   GlossaryIdRoute: GlossaryIdRoute,
   PatternsIdRoute: PatternsIdRoute,
   GlossaryIndexRoute: GlossaryIndexRoute,
