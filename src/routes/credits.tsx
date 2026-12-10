@@ -63,8 +63,13 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
         position: "absolute", inset: 0, width: 794, height: 1123,
       }} />
 
+      {/* 상단 로고 (고해상도) */}
+      <img src="/flightbook/cert-logo.webp" alt="아세아항공직업전문학교" crossOrigin="anonymous" style={{
+        position: "absolute", left: 335, top: 74, width: 126, height: 126, objectFit: "contain",
+      }} />
+
       {/* 배경 워터마크 (13%) */}
-      <img src="/flightbook/asea-logo.webp" alt="" crossOrigin="anonymous" style={{
+      <img src="/flightbook/cert-logo.webp" alt="" crossOrigin="anonymous" style={{
         position: "absolute", left: 396 - 270, top: 640 - 270,
         width: 540, height: 540, objectFit: "contain", opacity: 0.13,
       }} />
