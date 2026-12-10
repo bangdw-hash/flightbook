@@ -193,12 +193,14 @@ function Shell() {
         </p>
       )}
 
-      {/* 콘텐츠: 모바일 하단 탭바 높이(64px)만큼 pb 추가 */}
-      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 pb-20 pt-6 sm:pb-16">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 pb-10 pt-6 sm:pb-16">
         {ready ? <Outlet /> : <div className="h-64 animate-pulse rounded-xl bg-muted" aria-label="불러오는 중" />}
       </main>
 
-      <footer className="hidden border-t border-border py-6 text-center text-xs text-muted-foreground sm:block">
+      {/* 모바일: 하단 탭바(약 64px)에 가리지 않도록 아래 여백 확보 */}
+      <footer
+        className="border-t border-border px-4 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] text-center text-xs leading-relaxed text-muted-foreground sm:pb-6"
+      >
         <p>저자 <strong className="text-foreground">김형래 박사</strong> · 총괄개발자 <strong className="text-foreground">방시원</strong></p>
         <p className="mt-1">
           <Link to="/credits" className="underline underline-offset-2 hover:text-foreground transition-colors">
