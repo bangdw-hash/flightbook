@@ -20,6 +20,23 @@ const CONTRIBUTORS = [
   "채은서", "최진서", "한의종", "홍석준",
 ];
 
+// 영문 인증서 표기 (성 이름 순, 여권식 관용 표기)
+const ROMAN_NAMES: Record<string, string> = {
+  강성산: "Kang Sung San", 강태혁: "Kang Tae Hyuk", 공민준: "Kong Min Jun", 구건우: "Koo Geon Woo",
+  김경수: "Kim Kyung Soo", 김다니엘: "Kim Daniel", 김동건: "Kim Dong Geon", 김명철: "Kim Myung Chul",
+  김민성: "Kim Min Sung", 김민찬: "Kim Min Chan", 김서연: "Kim Seo Yeon", 김수율: "Kim Soo Yul",
+  김예현: "Kim Ye Hyun", 김우현: "Kim Woo Hyun", 김지웅: "Kim Ji Woong", 김진호: "Kim Jin Ho",
+  김차현: "Kim Cha Hyun", 김태건: "Kim Tae Geon", 김태령: "Kim Tae Ryung", 김태형: "Kim Tae Hyung",
+  김한율: "Kim Han Yul", 김현우: "Kim Hyun Woo", 박기범: "Park Ki Bum", 박은혁: "Park Eun Hyuk",
+  박재현: "Park Jae Hyun", 박주안: "Park Ju An", 박주영: "Park Ju Young", 박진우: "Park Jin Woo",
+  방민기: "Bang Min Ki", 배규연: "Bae Kyu Yeon", 서민우: "Seo Min Woo", 손민욱: "Son Min Wook",
+  신정민: "Shin Jung Min", 엄한결: "Eom Han Gyeol", 육동호: "Yuk Dong Ho", 이기문: "Lee Ki Moon",
+  이도훈: "Lee Do Hoon", 이산: "Lee San", 이상오: "Lee Sang Oh", 이환희: "Lee Hwan Hee",
+  임규빈: "Lim Kyu Bin", 장준환: "Jang Jun Hwan", 정민석: "Jung Min Seok", 정민재: "Jung Min Jae",
+  조재민: "Cho Jae Min", 채은서: "Chae Eun Seo", 최진서: "Choi Jin Seo", 한의종: "Han Ui Jong",
+  홍석준: "Hong Seok Jun",
+};
+
 type Lang = "ko" | "en";
 interface CertInfo { name: string; serial: string; }
 
@@ -31,6 +48,7 @@ function todayStr(lang: Lang) {
 
 const INK = "#111111";
 const GUNGSEO = '"ChosunGs", "Gungsuh", "궁서", "GungsuhChe", "궁서체", "Nanum Myeongjo", serif';
+const KO_FIRST_LINE = "위 사람은 2026년 KAI 항공기기체제작실습과정 중";
 const SEAL_SIZE = 113; // 3cm @ 96dpi
 
 // 샘플 상장(883×1249) 좌표를 A4(794×1123)로 환산한 중심 y값 기준 배치
@@ -51,7 +69,7 @@ function Line({ y, size, children, style, textRef }: {
 
 function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
   const isKo = lang === "ko";
-  const nameChars = isKo ? info.name.split("") : [info.name];
+  const nameChars = isKo ? info.name.split("") : [ROMAN_NAMES[info.name] ?? info.name];
 
   // 과정 정보의 시작점을 본문 첫 줄("위 사람은 …")의 시작점과 일직선으로 맞춤
   const firstLineRef = useRef<HTMLSpanElement>(null);
@@ -98,9 +116,11 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
       <Line y={324} size={isKo ? 56 : 38} style={{ letterSpacing: isKo ? "0.06em" : "0.02em" }}>
         {isKo ? "공동개발자 인증서" : "Certificate of Co-Developer"}
       </Line>
-      <Line y={389} size={16} style={{ letterSpacing: "0.12em" }}>
-        {isKo ? "CERTIFICATE OF CO-DEVELOPER" : "공동개발자 인증서"}
-      </Line>
+      {isKo && (
+        <Line y={389} size={16} style={{ letterSpacing: "0.12em" }}>
+          CERTIFICATE OF CO-DEVELOPER
+        </Line>
+      )}
 
       {/* 성명 + 밑줄 */}
       <div style={{
@@ -116,14 +136,16 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
       {/* 본문 */}
       {isKo ? (
         <>
-          <Line y={573} size={23} textRef={firstLineRef}>위 사람은 2026년 KAI 항공기기체제작실습과정 중</Line>
+          <Line y={573} size={23} textRef={firstLineRef}>{KO_FIRST_LINE}</Line>
           <Line y={613} size={23}>AI교육과정에서 항공기술영어 가이드북 개발에</Line>
           <Line y={654} size={23}>공동개발자로 참여하여 그 업적이 탁월하였기에</Line>
           <Line y={694} size={23}>이 인증서를 수여합니다.</Line>
         </>
       ) : (
         <>
-          <Line y={573} size={19} textRef={firstLineRef}>This is to certify that the above-named person</Line>
+          {/* 영문판 과정정보 시작선을 한글판과 같게 맞추기 위한 보이지 않는 기준선 */}
+          <Line y={573} size={23} textRef={firstLineRef} style={{ visibility: "hidden" }}>{KO_FIRST_LINE}</Line>
+          <Line y={573} size={19}>This is to certify that the above-named person</Line>
           <Line y={613} size={19}>participated as a Co-Developer of the Aviation Technical</Line>
           <Line y={654} size={19}>English Guidebook in the AI Program of the 2026 KAI Aircraft</Line>
           <Line y={694} size={19}>Airframe Manufacturing Practice Course with distinction.</Line>
@@ -144,8 +166,8 @@ function Certificate({ info, lang }: { info: CertInfo; lang: Lang }) {
       }}>
         <span>{isKo ? "아세아항공직업전문학교장" : "President, ASEA College of Aviation"}</span>
         <span style={{ position: "relative", marginLeft: 28 }}>
-          (인)
-          <img src="/flightbook/seal.png" alt="" crossOrigin="anonymous"
+          {isKo ? "(인)" : "(Seal)"}
+          <img src="/flightbook/cert-seal.png" alt="" crossOrigin="anonymous"
             onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             style={{
               position: "absolute", left: "50%", top: "50%",
