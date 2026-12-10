@@ -1,5 +1,6 @@
 import { canonicalTerm, shortMeaning } from "./parser";
 import type { Dataset, Favorites, Note } from "./types";
+import practice from "@/data/practice-examples.json";
 
 export type QuizType = "meaning" | "blank" | "short";
 export type QuizScope = "pattern" | "glossary" | "personal" | "favorites";
@@ -11,6 +12,14 @@ export interface QuizItem {
   sentences: string[];
   ref: string;
   id?: string;
+  example?: ExamplePair | undefined;
+}
+
+export interface ExamplePair {
+  en: string;
+  ko: string;
+  source: "교재" | "실습" | "나만의 용어집";
+  ref?: string;
 }
 
 export interface Question {
@@ -32,18 +41,30 @@ export function quizItems(ds: Dataset | null, notes: Note[], scope: QuizScope, f
   if (scope === "personal")
     return notes
       .filter((n) => n.term.trim() && n.meaning.trim())
-      .map((n) => ({ term: n.term.trim(), aliases: [], meaning: n.meaning.trim(), sentences: n.example ? [n.example] : [], ref: "나만의 용어집", id: n.id }));
+      .map((n) => ({
+        term: n.term.trim(),
+        aliases: [],
+        meaning: n.meaning.trim(),
+        sentences: n.example ? [n.example] : [],
+        ref: "나만의 용어집",
+        id: n.id,
+        example: n.example && mentionsTerm(n.example, n.term.trim()) ? { en: n.example, ko: "", source: "나만의 용어집" as const } : undefined,
+      }));
 
   if (scope === "favorites" && favorites && ds) {
     const favTerms = ds.terms.filter((t) => favorites.termIds.includes(t.id));
-    return favTerms.map((t) => ({
-      term: t.term,
-      aliases: t.aliases,
-      meaning: shortMeaning(t),
-      sentences: t.definition.split("\n"),
-      ref: "즐겨찾기",
-      id: t.id,
-    }));
+    return favTerms.map((t) => {
+      const pairs = examplePairs(ds, t.term, t.aliases, t.patternIds);
+      return {
+        term: t.term,
+        aliases: t.aliases,
+        meaning: shortMeaning(t),
+        sentences: [...pairs.map((e) => e.en), ...t.definition.split("\n")],
+        ref: "즐겨찾기",
+        id: t.id,
+        example: pairs[0],
+      };
+    });
   }
 
   if (!ds) return [];
@@ -57,13 +78,15 @@ export function quizItems(ds: Dataset | null, notes: Note[], scope: QuizScope, f
         if (!w.en || !w.ko || seen.has(k)) continue;
         seen.add(k);
         const t = ds.terms.find((x) => x.key === k);
+        const pairs = examplePairs(ds, w.en, t?.aliases ?? [], [p.id, ...(t?.patternIds ?? [])]);
         out.push({
           term: w.en,
           aliases: t?.aliases ?? [],
           meaning: w.ko,
-          sentences: examplesFor(ds, w.en, t?.aliases ?? [], [p.id, ...(t?.patternIds ?? [])]),
+          sentences: pairs.map((e) => e.en),
           ref: `Pattern ${p.id}`,
           id: t?.id,
+          example: pairs[0],
         });
       }
     return out;
@@ -71,28 +94,80 @@ export function quizItems(ds: Dataset | null, notes: Note[], scope: QuizScope, f
 
   return ds.terms
     .filter((t) => t.sources.includes("glossary") && shortMeaning(t))
-    .map((t) => ({
-      term: t.term,
-      aliases: t.aliases,
-      meaning: shortMeaning(t),
-      sentences: t.definition.split("\n").map((l) => l.replace(/^[∙·•\s]*(예문\(시연\):)?\s*/, "")),
-      ref: "교재 용어집",
-      id: t.id,
-    }));
+    .map((t) => {
+      const pairs = examplePairs(ds, t.term, t.aliases, t.patternIds);
+      return {
+        term: t.term,
+        aliases: t.aliases,
+        meaning: shortMeaning(t),
+        sentences: [...pairs.map((e) => e.en), ...t.definition.split("\n").map((l) => l.replace(/^[∙·•\s]*(예문\(시연\):)?\s*/, ""))],
+        ref: "교재 용어집",
+        id: t.id,
+        example: pairs[0],
+      };
+    });
 }
 
 function escapeRe(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// 괄호 설명을 뺀 영어 표제어 기준, 대소문자·띄어쓰기/하이픈·복수형·과거형·진행형 차이를 허용해 예문에 실제로 쓰였는지 판단
+// 마지막 단어의 굴절형(복수·과거·진행형, 자음 반복, y→ied, e 탈락)을 허용하는 정규식 조각
+function inflected(word: string): string {
+  const w = escapeRe(word);
+  const forms = [`${w}(?:s|es|d|ed|ing|er|ers)?`];
+  if (/e$/i.test(word)) forms.push(`${escapeRe(word.slice(0, -1))}(?:ing|ed|es|er|ers)`);
+  if (/[^aeiou]y$/i.test(word)) forms.push(`${escapeRe(word.slice(0, -1))}(?:ies|ied)`);
+  if (/[^aeiou][aeiou][bdgklmnprt]$/i.test(word)) forms.push(`${w}${escapeRe(word.slice(-1))}(?:ed|ing|er|ers)`);
+  return `(?:${forms.join("|")})`;
+}
+
+// 예문 검색용 표제어 원형: 괄호 설명, 물결표(~), 한글 앞에서 잘린 숫자(예: "CMM(...) 3"차원) 제거
+export function termBase(raw: string): string {
+  return raw
+    .normalize("NFKC")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[~∼…]/g, " ")
+    .replace(/\s\d+\s*$/, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// 괄호 설명을 뺀 영어 표제어·별칭이 예문에 실제로 쓰였는지 판단 (대소문자, 띄어쓰기/하이픈, 굴절형 허용)
 export function mentionsTerm(sentence: string, term: string, aliases: string[] = []): boolean {
   return [term, ...aliases].some((raw) => {
-    const base = raw.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    const base = termBase(raw);
     if (base.length < 2 || !/[A-Za-z]/.test(base)) return false;
-    const body = base.split(/[\s-]+/).map(escapeRe).join("[\\s-]+");
-    return new RegExp(`(^|[^A-Za-z])${body}(s|es|d|ed|ing)?(?![A-Za-z])`, "i").test(sentence);
+    const words = base.split(/[\s-]+/);
+    const body = [...words.slice(0, -1).map(escapeRe), inflected(words[words.length - 1])].join("[\\s-]+");
+    return new RegExp(`(^|[^A-Za-z])${body}(?![A-Za-z])`, "i").test(sentence);
   });
+}
+
+const PRACTICE = practice.items as Record<string, { en: string; ko: string }[]>;
+
+// 교재 예문이 없는 용어용 추가 실습 예문 (src/data/practice-examples.json)
+export function practiceExamples(term: string, aliases: string[] = []): ExamplePair[] {
+  for (const raw of [term, ...aliases]) {
+    const hit = PRACTICE[termBase(raw).toLowerCase()] ?? PRACTICE[raw.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim()];
+    if (hit) return hit.map((e) => ({ ...e, source: "실습" as const }));
+  }
+  return [];
+}
+
+// 교재 예문(한글 해석 포함, 해당 패턴 우선) → 없으면 추가 실습 예문
+export function examplePairs(ds: Dataset, term: string, aliases: string[], preferredPatternIds: string[]): ExamplePair[] {
+  const rank = (id: string) => (preferredPatternIds.includes(id) ? 0 : 1);
+  const ordered = [...ds.patterns].sort((a, b) => rank(a.id) - rank(b.id));
+  const seen = new Set<string>();
+  const book: ExamplePair[] = [];
+  for (const p of ordered)
+    for (const e of p.examples)
+      if (!seen.has(e.en) && mentionsTerm(e.en, term, aliases)) {
+        seen.add(e.en);
+        book.push({ en: e.en, ko: e.ko, source: "교재", ref: `Pattern ${p.id} · ${e.num}` });
+      }
+  return book.length ? book : practiceExamples(term, aliases);
 }
 
 // 교재 전체 예문 중 표제어가 들어간 예문만, 해당 패턴 단원의 예문을 앞에 두어 반환

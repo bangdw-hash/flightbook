@@ -1,0 +1,86 @@
+{
+  "source": "추가 실습 예문",
+  "note": "교재(항공기술영어용어, 김형래)에 예문이 없는 용어에 한해 항공정비·기체제작 현장 표현으로 작성한 실습 문장입니다. 교재 예문이 있는 용어는 교재 예문이 우선 표시됩니다.",
+  "items": {
+    "angle": [
+      { "en": "Install the angle on the frame web and check the fastener pattern against the drawing.", "ko": "앵글을 프레임 웹에 장착하고 도면과 대조하여 패스너 배열을 확인하십시오." },
+      { "en": "The angle was cracked at the bend radius, so we have to replace it.", "ko": "앵글의 절곡부(벤드 반경)에 균열이 생겨서 교체해야 합니다." }
+    ],
+    "bare": [
+      { "en": "Do not touch the bare aluminum surface with your bare hands before priming.", "ko": "프라이머를 칠하기 전에는 표면처리되지 않은 알루미늄 면을 맨손으로 만지지 마십시오." },
+      { "en": "This part is bare, so it needs chemical conversion coating before painting.", "ko": "이 부품은 표면처리가 안 된 상태이므로 도장 전에 화성피막처리가 필요합니다." }
+    ],
+    "blueprint": [
+      { "en": "Check the part number on the blueprint before you start drilling.", "ko": "드릴 작업을 시작하기 전에 청사진(도면)의 부품번호를 확인하십시오." },
+      { "en": "We still keep the old blueprints for the legacy aircraft in the engineering library.", "ko": "구형 항공기의 옛 청사진 도면은 아직 기술 자료실에 보관하고 있습니다." }
+    ],
+    "burr": [
+      { "en": "Remove all burrs from the hole edges with a deburring tool.", "ko": "디버링 툴로 구멍 가장자리의 버어를 모두 제거하십시오." },
+      { "en": "A burr between the two parts can create a gap after riveting.", "ko": "두 부품 사이에 버어가 남아 있으면 리벳 작업 후 틈새가 생길 수 있습니다." }
+    ],
+    "conversation": [
+      { "en": "Daily English conversation with the customer's inspector is part of our job.", "ko": "고객사 검사관과의 일상 영어 회화도 우리 업무의 일부입니다." },
+      { "en": "I had a short conversation with the QA inspector about the nonconformance.", "ko": "부적합 사항에 대해 품질보증(QA) 검사관과 짧게 대화를 나눴습니다." }
+    ],
+    "crack": [
+      { "en": "A crack was found near the fastener hole during the visual inspection.", "ko": "육안검사 중 패스너 구멍 근처에서 균열이 발견되었습니다." },
+      { "en": "Measure the crack length and report it to the engineering department.", "ko": "균열 길이를 측정하여 기술부서에 보고하십시오." }
+    ],
+    "edge distance": [
+      { "en": "The minimum edge distance for this rivet is two times the rivet diameter.", "ko": "이 리벳의 최소 연거리(E/D)는 리벳 지름의 두 배입니다." },
+      { "en": "The edge distance is out of tolerance, so I need to issue an NCR.", "ko": "연거리가 허용 공차를 벗어났으므로 NCR(부적합 보고서)을 발행해야 합니다." }
+    ],
+    "feeler gage / feeler gauge": [
+      { "en": "Use a feeler gauge to measure the gap between the skin and the frame.", "ko": "필러 게이지(간극 게이지)로 외피와 프레임 사이의 틈새를 측정하십시오." },
+      { "en": "The gap was checked with a 0.004-inch feeler gage and it was within limits.", "ko": "0.004인치 필러 게이지로 틈새를 점검했으며 허용 한계 이내였습니다." }
+    ],
+    "installation drawing": [
+      { "en": "Refer to the installation drawing for the fastener type and installation sequence.", "ko": "패스너 종류와 장착 순서는 장착도(Installation Drawing)를 참조하십시오." },
+      { "en": "The parts list on the installation drawing shows every part number for this assembly.", "ko": "장착도의 부품 목록에 이 조립체의 모든 부품번호가 나와 있습니다." }
+    ],
+    "ndi / ndt": [
+      { "en": "The repaired area must be inspected by NDI before the aircraft returns to service.", "ko": "항공기를 운항에 복귀시키기 전에 수리 부위를 비파괴검사(NDI)로 검사해야 합니다." },
+      { "en": "An eddy current NDT found a small crack under the paint.", "ko": "와전류 비파괴검사(NDT)에서 도장 아래의 작은 균열이 발견되었습니다." }
+    ],
+    "nick": [
+      { "en": "There is a small nick on the leading edge, so blend it out within the limits.", "ko": "앞전에 작은 V자형 흠집(닉)이 있으니 허용 한계 내에서 블렌딩하여 제거하십시오." },
+      { "en": "Record the depth and location of each nick on the inspection sheet.", "ko": "각 흠집(닉)의 깊이와 위치를 검사 시트에 기록하십시오." }
+    ],
+    "quality report": [
+      { "en": "Attach the quality report to the work order before final inspection.", "ko": "최종 검사 전에 품질 보고서를 작업지시서에 첨부하십시오." },
+      { "en": "The customer asked us to send the quality report on the nonconforming parts by Friday.", "ko": "고객사가 부적합 부품에 대한 품질 보고서를 금요일까지 보내 달라고 요청했습니다." }
+    ],
+    "reamer": [
+      { "en": "Drill a pilot hole first, and then finish it to size with a reamer.", "ko": "먼저 파일럿 구멍을 뚫은 다음 리머로 규정 치수까지 마무리 가공하십시오." },
+      { "en": "Check the reamer size before you ream the hole for the close-tolerance bolt.", "ko": "정밀 공차 볼트용 구멍을 리밍하기 전에 리머 치수를 확인하십시오." }
+    ],
+    "rigid": [
+      { "en": "The bracket must be rigid enough to support the hydraulic line.", "ko": "브래킷은 유압 라인을 지지할 수 있을 만큼 단단해야 합니다." },
+      { "en": "Our company follows rigid quality standards for every repair.", "ko": "당사는 모든 수리 작업에 엄격한 품질 기준을 적용합니다." }
+    ],
+    "rivet shanking": [
+      { "en": "Check for rivet shanking with a feeler gauge after installing the rivets.", "ko": "리벳 장착 후 필러 게이지로 리벳 생킹 여부를 점검하십시오." },
+      { "en": "Rivet shanking was found because the parts were not clamped tightly before riveting.", "ko": "리벳 작업 전에 부품을 단단히 고정하지 않아서 리벳 생킹이 발견되었습니다." }
+    ],
+    "sheet metal": [
+      { "en": "Sheet metal thicker than 0.25 inch is called a plate.", "ko": "두께가 0.25인치를 넘는 판금은 플레이트라고 합니다." },
+      { "en": "The sheet metal shop will fabricate a new doubler for this repair.", "ko": "판금 작업장에서 이번 수리에 쓸 새 더블러를 제작할 예정입니다." }
+    ],
+    "soldering": [
+      { "en": "Clean the wire ends thoroughly before soldering.", "ko": "납땜하기 전에 전선 끝을 깨끗하게 세척하십시오." },
+      { "en": "Poor soldering can cause an intermittent fault in the connector.", "ko": "납땜 불량은 커넥터의 간헐적 결함을 일으킬 수 있습니다." }
+    ],
+    "splice": [
+      { "en": "Install a splice to reinforce the damaged stringer.", "ko": "손상된 스트링어를 보강하기 위해 스플라이스를 장착하십시오." },
+      { "en": "The splice must overlap the damaged area by at least three rows of fasteners.", "ko": "스플라이스는 손상 부위를 최소 패스너 3열 이상 겹쳐야 합니다." }
+    ],
+    "surface treatment": [
+      { "en": "All new parts need surface treatment before they go to the paint shop.", "ko": "모든 신규 부품은 도장 공장으로 보내기 전에 표면처리를 해야 합니다." },
+      { "en": "Anodizing is the most common surface treatment for aluminum parts.", "ko": "아노다이징은 알루미늄 부품에 가장 널리 쓰이는 표면처리입니다." }
+    ],
+    "topcoat": [
+      { "en": "Apply the topcoat within 24 hours after the primer has dried.", "ko": "프라이머가 건조된 후 24시간 이내에 상도(탑코트)를 도장하십시오." },
+      { "en": "The topcoat has runs and orange peel, so it must be sanded and repainted.", "ko": "상도에 흘러내림과 오렌지 필 현상이 있어 샌딩 후 재도장해야 합니다." }
+    ]
+  }
+}
