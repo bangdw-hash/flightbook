@@ -13,6 +13,7 @@ export interface QuizItem {
   ref: string;
   id?: string;
   example?: ExamplePair | undefined;
+  practice?: ExamplePair | undefined;
 }
 
 export interface ExamplePair {
@@ -62,7 +63,7 @@ export function quizItems(ds: Dataset | null, notes: Note[], scope: QuizScope, f
         sentences: [...pairs.map((e) => e.en), ...t.definition.split("\n")],
         ref: "즐겨찾기",
         id: t.id,
-        example: pairs[0],
+        ...cardExamples(pairs),
       };
     });
   }
@@ -86,7 +87,7 @@ export function quizItems(ds: Dataset | null, notes: Note[], scope: QuizScope, f
           sentences: pairs.map((e) => e.en),
           ref: `Pattern ${p.id}`,
           id: t?.id,
-          example: pairs[0],
+          ...cardExamples(pairs),
         });
       }
     return out;
@@ -103,7 +104,7 @@ export function quizItems(ds: Dataset | null, notes: Note[], scope: QuizScope, f
         sentences: [...pairs.map((e) => e.en), ...t.definition.split("\n").map((l) => l.replace(/^[∙·•\s]*(예문\(시연\):)?\s*/, ""))],
         ref: "교재 용어집",
         id: t.id,
-        example: pairs[0],
+        ...cardExamples(pairs),
       };
     });
 }
@@ -144,18 +145,30 @@ export function mentionsTerm(sentence: string, term: string, aliases: string[] =
   });
 }
 
-const PRACTICE = practice.items as Record<string, { en: string; ko: string }[]>;
+// 카드 표시용: 교재 예문 1개 + 현장 실습 예문 1개 (교재 예문이 없으면 실습 예문만)
+function cardExamples(pairs: ExamplePair[]): { example: ExamplePair | undefined; practice: ExamplePair | undefined } {
+  const book = pairs.find((e) => e.source === "교재");
+  const field = pairs.find((e) => e.source === "실습");
+  return book ? { example: book, practice: field } : { example: field, practice: undefined };
+}
 
-// 교재 예문이 없는 용어용 추가 실습 예문 (src/data/practice-examples.json)
+// "feeler gage / feeler gauge"처럼 묶인 키는 각각의 이름으로도 찾을 수 있게 색인
+const PRACTICE = new Map<string, { en: string; ko: string }[]>();
+for (const [key, list] of Object.entries(practice.items as Record<string, { en: string; ko: string }[]>)) {
+  PRACTICE.set(key, list);
+  for (const part of key.split(/\s*\/\s*/)) if (!PRACTICE.has(part)) PRACTICE.set(part, list);
+}
+
+// 교재 어휘·용어별 현장 실습 예문 (src/data/practice-examples.json)
 export function practiceExamples(term: string, aliases: string[] = []): ExamplePair[] {
   for (const raw of [term, ...aliases]) {
-    const hit = PRACTICE[termBase(raw).toLowerCase()] ?? PRACTICE[raw.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim()];
+    const hit = PRACTICE.get(termBase(raw).toLowerCase()) ?? PRACTICE.get(raw.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim());
     if (hit) return hit.map((e) => ({ ...e, source: "실습" as const }));
   }
   return [];
 }
 
-// 교재 예문(한글 해석 포함, 해당 패턴 우선) → 없으면 추가 실습 예문
+// 교재 예문(한글 해석 포함, 해당 패턴 우선) 뒤에 현장 실습 예문을 이어 붙임
 export function examplePairs(ds: Dataset, term: string, aliases: string[], preferredPatternIds: string[]): ExamplePair[] {
   const rank = (id: string) => (preferredPatternIds.includes(id) ? 0 : 1);
   const ordered = [...ds.patterns].sort((a, b) => rank(a.id) - rank(b.id));
@@ -167,7 +180,7 @@ export function examplePairs(ds: Dataset, term: string, aliases: string[], prefe
         seen.add(e.en);
         book.push({ en: e.en, ko: e.ko, source: "교재", ref: `Pattern ${p.id} · ${e.num}` });
       }
-  return book.length ? book : practiceExamples(term, aliases);
+  return [...book, ...practiceExamples(term, aliases)];
 }
 
 // 교재 전체 예문 중 표제어가 들어간 예문만, 해당 패턴 단원의 예문을 앞에 두어 반환
