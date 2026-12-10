@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { buildImport, canonicalTerm, decodeTxt, parseGlossary, parsePatterns, splitWord } from "./parser";
 import { csvCell, examplesCsv, parseExportJson, termsCsv, toJson } from "./export";
-import { buildQuiz, isCorrect, makeBlank, quizItems } from "./quiz";
+import { buildQuiz, examplePairs, examplesFor, isCorrect, makeBlank, mentionsTerm, practiceExamples, quizItems } from "./quiz";
+import practice from "@/data/practice-examples.json";
 import { demoDataset, demoNotes } from "./demo";
+import type { Dataset } from "./types";
 
 const FIXTURE = `Pattern 012
 Make sure the ~ is secured.
@@ -154,5 +156,80 @@ describe("quiz", () => {
     const q = { type: "short" as const, prompt: "", answer: "Torque Wrench", accepted: ["Torque Wrench"], ref: "" };
     expect(isCorrect(q, "  torque   WRENCH ")).toBe(true);
     expect(isCorrect(q, "torque")).toBe(false);
+  });
+});
+
+describe("flashcard examples", () => {
+  it("matches a term only when the sentence really uses it", () => {
+    expect(mentionsTerm("Check the detail part before assembly.", "Detail Part")).toBe(true);
+    expect(mentionsTerm("Install the detail parts first.", "Detail Part")).toBe(true);
+    expect(mentionsTerm("I am looking forward to getting this job finished.", "Detail Part")).toBe(false);
+    expect(mentionsTerm("Use a self-locking nut.", "Self Locking Nut")).toBe(true);
+    expect(mentionsTerm("The rivets are sealed.", "Seal (실)")).toBe(true);
+    expect(mentionsTerm("Sealant was applied.", "Seal")).toBe(false);
+    expect(mentionsTerm("I am looking forward to scrapping that tool.", "scrap")).toBe(true);
+    expect(mentionsTerm("Primer was applied to the panel.", "apply")).toBe(true);
+    expect(mentionsTerm("Removing the panel took an hour.", "remove")).toBe(true);
+    expect(mentionsTerm("Inspect the fastener holes.", "fastener")).toBe(true);
+  });
+
+  it("pulls only examples containing the term, own pattern first", () => {
+    const ds = {
+      origin: "demo", label: "t", terms: [],
+      patterns: [
+        { id: "1", title: "", meaning: "", usage: [], words: [], examples: [
+          { num: "1", en: "I am looking forward to getting this job finished.", ko: "" },
+          { num: "2", en: "This detail part comes from another pattern.", ko: "" },
+        ] },
+        { id: "2", title: "", meaning: "", usage: [], words: [], examples: [
+          { num: "1", en: "Inspect the detail part for burrs.", ko: "" },
+        ] },
+      ],
+    } as Dataset;
+    expect(examplesFor(ds, "Detail Part", [], ["2"])).toEqual([
+      "Inspect the detail part for burrs.",
+      "This detail part comes from another pattern.",
+    ]);
+    expect(examplesFor(ds, "Torque Wrench", [], ["1"])).toEqual([]);
+  });
+});
+
+describe("practice examples", () => {
+  it("every practice sentence uses its own term and has a Korean translation", () => {
+    for (const [key, list] of Object.entries(practice.items)) {
+      expect(list.length).toBeGreaterThan(0);
+      for (const e of list) {
+        expect(e.ko.trim().length).toBeGreaterThan(0);
+        const names = key.split(" / ");
+        expect(names.some((n) => mentionsTerm(e.en, n)), `${key}: ${e.en}`).toBe(true);
+      }
+    }
+  });
+
+  it("finds practice examples for book terms written with suffixes and aliases", () => {
+    expect(practiceExamples("Feeler Gage / Feeler Gauge", ["Feeler Gage", "Feeler Gauge"]).length).toBe(2);
+    expect(practiceExamples("NDI / NDT", ["NDI", "NDT"])[0]?.source).toBe("실습");
+    expect(practiceExamples("rigid")[0]?.ko).toContain("단단");
+    expect(practiceExamples("Unknown Term")).toEqual([]);
+  });
+
+  it("prefers textbook examples with their Korean translation, then falls back to practice", () => {
+    const ds = {
+      patterns: [
+        { id: "001", title: "", meaning: "", usage: [], words: [], examples: [{ num: "001", en: "Remove the burr.", ko: "버어를 제거하라." }] },
+        { id: "002", title: "", meaning: "", usage: [], words: [], examples: [{ num: "006", en: "Apply the topcoat.", ko: "상도를 칠하라." }] },
+      ],
+      terms: [],
+    } as unknown as Dataset;
+    expect(examplePairs(ds, "Burr", [], [])[0]).toEqual({ en: "Remove the burr.", ko: "버어를 제거하라.", source: "교재", ref: "Pattern 001 · 001" });
+    expect(examplePairs(ds, "Reamer", [], [])[0]?.source).toBe("실습");
+    expect(examplePairs(ds, "Blueprint", [], [])).toHaveLength(2);
+  });
+});
+
+describe("splitWord digits", () => {
+  it("keeps a number that belongs to the Korean meaning", () => {
+    expect(splitWord("⬩ CMM(Coordinate Measuring Machine) 3차원 측정기")).toMatchObject({ en: "CMM(Coordinate Measuring Machine)", ko: "3차원 측정기" });
+    expect(splitWord("⬩ dwell 하강")).toMatchObject({ en: "dwell", ko: "하강" });
   });
 });

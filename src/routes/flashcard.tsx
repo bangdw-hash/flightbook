@@ -29,6 +29,7 @@ function Flashcard() {
 
   const card = items[idx];
   const isFav = card?.id ? favorites.termIds.includes(card.id) : false;
+  const example = card?.example;
 
   function go(dir: 1 | -1) {
     setFlipped(false);
@@ -91,8 +92,14 @@ function Flashcard() {
                 <div className="flex flex-col items-center gap-3">
                   <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">한국어 뜻</span>
                   <span className="text-xl font-semibold text-center">{card.meaning}</span>
-                  {card.sentences[0] && (
-                    <p className="mt-2 text-sm text-center text-muted-foreground italic line-clamp-2">{card.sentences[0]}</p>
+                  {example && (
+                    <div className="mt-1 w-full max-w-md text-center">
+                      <p className="text-sm text-foreground/80 italic line-clamp-3">{example.en}</p>
+                      {example.ko && <p className="mt-1 text-xs text-muted-foreground line-clamp-2">{example.ko}</p>}
+                      <span className="mt-1.5 inline-block rounded-full border border-border/70 px-2 py-0.5 text-[10px] text-muted-foreground">
+                        {example.source === "교재" ? `교재 예문${example.ref ? ` · ${example.ref}` : ""}` : example.source === "실습" ? "추가 실습 예문" : "나만의 예문"}
+                      </span>
+                    </div>
                   )}
                 </div>
               </div>

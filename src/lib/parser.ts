@@ -73,8 +73,11 @@ function splitMeanings(ko: string): string[] {
 
 export function splitWord(raw: string): WordEntry {
   const text = raw.replace(/^⬩\s*/, "").trim();
-  const idx = text.search(HANGUL);
+  let idx = text.search(HANGUL);
   if (idx < 0) return { raw: text, en: text, ko: "" };
+  // "3차원"처럼 한글 뜻에 붙은 숫자는 뜻 쪽으로 보낸다
+  const num = /\s(\d+)$/.exec(text.slice(0, idx));
+  if (num) idx -= num[1]!.length;
   const en = text.slice(0, idx).replace(/[\s:：\-–—=]+$/, "").trim();
   return { raw: text, en, ko: text.slice(idx).trim() };
 }
